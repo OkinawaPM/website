@@ -54,6 +54,7 @@ jobs:
           chmod -R a+rX blog
           test -s blog/CNAME
           test -s blog/index.html
+          test -s blog/sitemap.xml
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

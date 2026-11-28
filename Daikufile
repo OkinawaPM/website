@@ -4,6 +4,7 @@ use Crypt::CBC;
 use MIME::Base64;
 use Git::Repository;
 use Plack::Runner;
+use Riji;
 
 my ($CONFIG, $CIPHER);
 my $load_config = sub {
@@ -20,6 +21,72 @@ my $load_cipher = sub {
 
 namespace site => sub {
 
+    desc 'サイトマップを生成';
+    task sitemap => sub {
+        my $blog = Riji->new->model('Blog');
+        (my $base_url = $blog->site_url->as_string) =~ s!/$!!;
+        my @entries = @{ $blog->entries };
+        my $latest_mod;
+        for my $entry (@entries) {
+            my $mod = $entry->last_modified_at->strftime('%Y-%m-%d');
+            $latest_mod = $mod if !defined $latest_mod || $mod gt $latest_mod;
+        }
+
+        my @urls = (
+            { loc => "$base_url/",              lastmod => $latest_mod },
+            { loc => "$base_url/archives.html", lastmod => $latest_mod },
+        );
+
+        for my $entry (@entries) {
+            push @urls, {
+                loc     => $base_url . $entry->site_path,
+                lastmod => $entry->last_modified_at->strftime('%Y-%m-%d'),
+            };
+        }
+
+        if (-d 'public') {
+            my @static_html;
+            path('public')->visit(sub {
+                my ($src) = @_;
+                return if $src->is_dir;
+                return unless $src->basename =~ /\.html$/;
+                my $rel = $src->relative('public')->stringify;
+                $rel =~ s!(?:^|/)index\.html$!/!;
+                $rel = "/$rel" unless $rel =~ m!^/!;
+                push @static_html, "$base_url$rel";
+            }, { recurse => 1 });
+            for my $loc (sort @static_html) {
+                push @urls, { loc => $loc };
+            }
+        }
+
+        my $xml_escape = sub {
+            my ($s) = @_;
+            $s =~ s/&/&amp;/g;
+            $s =~ s/</&lt;/g;
+            $s =~ s/>/&gt;/g;
+            $s =~ s/"/&quot;/g;
+            $s =~ s/'/&apos;/g;
+            return $s;
+        };
+
+        my @lines = (
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        );
+        for my $u (@urls) {
+            push @lines, '  <url>';
+            push @lines, '    <loc>' . $xml_escape->($u->{loc}) . '</loc>';
+            push @lines, '    <lastmod>' . $xml_escape->($u->{lastmod}) . '</lastmod>'
+                if defined $u->{lastmod};
+            push @lines, '  </url>';
+        }
+        push @lines, '</urlset>', '';
+
+        path('blog')->mkpath;
+        path('blog/sitemap.xml')->spew_utf8(join("\n", @lines));
+    };
+
     desc 'サイトをビルド';
     task build => sub {
         system('riji', 'publish') == 0 or die "riji publish failed: $?";
@@ -32,6 +99,7 @@ namespace site => sub {
                 $src->copy($dst);
             }, { recurse => 1 });
         }
+        build('site:sitemap');
     };  
 
     desc 'ビルドしたサイトを表示';
