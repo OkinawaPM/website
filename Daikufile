@@ -102,6 +102,58 @@ namespace site => sub {
         build('site:sitemap');
     };  
 
+    desc 'PR プレビュー用にサイトをビルド';
+    task preview_build => sub {
+        my $base_path = $ENV{PREVIEW_BASE_PATH}
+            or die "PREVIEW_BASE_PATH is required (e.g. /pr-preview/pr-1)\n";
+        $base_path =~ s!/+$!!;
+        $base_path = "/$base_path" unless $base_path =~ m!^/!;
+        (my $base_no_slash = $base_path) =~ s!^/!!;
+
+        my $riji_yml = path('riji.yml');
+        my $orig_yml = $riji_yml->slurp_utf8;
+        my $preview_yml = $orig_yml;
+        if ($preview_yml =~ /^branch:/m) {
+            $preview_yml =~ s/^branch:.*$/branch:   'HEAD'/m;
+        } else {
+            $preview_yml .= "\nbranch:   'HEAD'\n";
+        }
+
+        my $err;
+        eval {
+            $riji_yml->spew_utf8($preview_yml);
+            system('riji', 'publish', '--force') == 0 or die "riji publish --force failed: $?";
+            1;
+        } or do {
+            $err = $@ || "unknown error";
+        };
+        $riji_yml->spew_utf8($orig_yml);
+        die $err if defined $err;
+
+        if (-d 'public') {
+            path('public')->visit(sub {
+                my ($src) = @_;
+                return if $src->is_dir;
+                my $rel = $src->relative('public')->stringify;
+                return if $rel eq 'CNAME' || $rel eq 'robots.txt';
+                my $dst = path('blog', $rel);
+                $dst->parent->mkpath;
+                $src->copy($dst);
+            }, { recurse => 1 });
+        }
+
+        path('blog')->visit(sub {
+            my ($file) = @_;
+            return if $file->is_dir;
+            return unless $file->basename =~ /\.html$/;
+            my $html = $file->slurp_utf8;
+            $html =~ s{(\b(?:href|src|action)=["'])/(?!/)(?!\Q$base_no_slash\E(?:/|["']))}{$1$base_path/}gi;
+            $html =~ s{(<head\b[^>]*>)}{$1\n    <meta name="robots" content="noindex, nofollow">}i
+                unless $html =~ /name=["']robots["']/i;
+            $file->spew_utf8($html);
+        }, { recurse => 1 });
+    };
+
     desc 'ビルドしたサイトを表示';
     task preview => sub {
         my @options = (
