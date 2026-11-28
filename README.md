@@ -4,10 +4,8 @@ Okinawa.pm Webサイトビルドツール
 環境構築
 --------
 
-    $ git clone git@github.com:OkinawaPM/website.git --recursive
+    $ git clone git@github.com:OkinawaPM/website.git
     $ cd website
-    $ git submodule update --init
-    $ git submodule foreach git checkout master
     $ cpm install
 
 `cpm` が未インストールの場合は以下で取得できます。
@@ -25,8 +23,15 @@ Okinawa.pm Webサイトビルドツール
 
     $ git add article/entry/someday.md
     $ git commit -m 何かしらのコミットメッセージ
-    $ PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH" daiku site:build    # サイトをビルド
+    $ PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH" daiku site:build    # サイトをビルド（blog/ に出力）
     $ PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH" daiku site:preview  # ビルドしたサイトを表示
+
+`CNAME` や `perl_mongers.xml` などの静的ファイルは `public/` に配置されており、ビルド時に `blog/` へコピーされます。
+
+デプロイ
+--------
+
+`master` ブランチへ push（または PR をマージ）すると、GitHub Actions（`.github/workflows/deploy.yml`）が自動でサイトをビルドし、GitHub Pages（`okinawa.pm.org`）へデプロイします。
 
 これは少し違うなと感じた場合
     

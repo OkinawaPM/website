@@ -1,0 +1,75 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Riji uses git log history to determine entry timestamps
+          fetch-depth: 0
+
+      - name: Setup Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: "5.40"
+
+      - name: Install cpm
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/skaji/cpm/main/cpm -o /usr/local/bin/cpm
+          chmod +x /usr/local/bin/cpm
+
+      - name: Cache local Perl dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            local
+            ~/.perl-cpm
+          key: cpm-${{ runner.os }}-perl-5.40-${{ hashFiles('cpanfile') }}
+          restore-keys: |
+            cpm-${{ runner.os }}-perl-5.40-
+
+      - name: Install Perl dependencies
+        run: cpm install --show-build-log-on-failure
+
+      - name: Build site
+        run: |
+          PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH" daiku site:build
+          chmod -R a+rX blog
+          test -s blog/CNAME
+          test -s blog/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./blog
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
