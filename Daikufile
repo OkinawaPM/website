@@ -22,7 +22,16 @@ namespace site => sub {
 
     desc 'サイトをビルド';
     task build => sub {
-        system 'riji publish';
+        system('riji', 'publish') == 0 or die "riji publish failed: $?";
+        if (-d 'public') {
+            path('public')->visit(sub {
+                my ($src) = @_;
+                return if $src->is_dir;
+                my $dst = path('blog', $src->relative('public'));
+                $dst->parent->mkpath;
+                $src->copy($dst);
+            }, { recurse => 1 });
+        }
     };  
 
     desc 'ビルドしたサイトを表示';
