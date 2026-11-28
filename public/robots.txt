@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://okinawa.pm.org/sitemap.xml
