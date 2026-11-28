@@ -8,7 +8,7 @@
 </author>
 <generator uri="https://github.com/Songmu/p5-Riji" version="v1.2.0">Perl Riji</generator>
 <id>tag:okinawa.pm.org,2016-02-24:</id>
-<updated>2026-11-28T08:52:00Z</updated>
+<updated>2026-11-28T09:26:27Z</updated>
 <entry>
 <title type="text">YAPC::Tokyo 2026 に参加しました!</title>
 <link href="http://okinawa.pm.org/entry/20261128.html" />
@@ -26,11 +26,11 @@
 
 <p>それではどんな感じだったかレポートしていきたいと思います。</p>
 
-<h2>前夜祭</h2>
+<h3>前夜祭</h3>
 
-<p>僕はたまたま東京にあるオフィスから、前夜祭への参加しました。本来は沖縄から行く予定だったのですが、急遽晴海へ出張することになり、そこから東京ビッグサイトへ移動しました。（交通が不便）</p>
+<p>僕はたまたま東京にあるオフィスから、前夜祭へ参加しました。本来は沖縄から行く予定だったのですが、急遽晴海へ出張することになり、そこから東京ビッグサイトへ移動しました。（交通が不便）</p>
 
-<p>前夜祭では sotarok さんのトークから始まり、LT がスタート。そこでは我らが Okinawa.pm から <a href="https://x.com/AnaTofuZ">@AnaTofuZ</a> が歴代全ての Perl を 1 コマンドでスクリプトを実行できる https://github.com/AnaTofuZ/all-perl というものをライトニングで紹介していました。どういう感じで実行できるのか、こちらでも見ると面白いです。</p>
+<p>前夜祭では sotarok さんのトークから始まり、LT がスタート。そこでは我らが Okinawa.pm から <a href="https://x.com/AnaTofuZ">@AnaTofuZ</a> が歴代すべての Perl で 1 コマンドでスクリプトを実行できる https://github.com/AnaTofuZ/all-perl を LT で紹介していました。どういう感じで実行できるのか、こちらも見ると面白いです。</p>
 
 <p>https://slide.community/@anatofuz/yapc-tokyo-2026-lt</p>
 
@@ -40,17 +40,26 @@
 
 <p>実際の LT はとても爽快で LT らしさがありつつも、意外と誰も試さないような仕組みを実現していて好きでした。</p>
 
-<p>もう一個話題となったのは、パールスター感謝祭ですね〜！Perl や YAPC にまつわるクイズを出題されてて会場では大盛り上がりでした。Perl クイズが意外と難しくて、僕の正答率が高くなかったので、こんなにも忘れてしまったのかと地味にショックでした。その後 miyagawa さんが以下のポストを投稿しており、これも非常に勉強になりました。言われてみればそうだなと！</p>
+<p>もう一個話題となったのは、パールスター感謝祭ですね〜！Perl や YAPC にまつわるクイズが出題されていて会場では大盛り上がりでした。Perl クイズが意外と難しくて、僕の正答率が高くなかったので、こんなにも忘れてしまったのかと地味にショックでした。その後 miyagawa さんが以下のポストを投稿しており、これも非常に勉強になりました。言われてみればそうだなと！</p>
 
 <p><img width="1125" height="1249" alt="IMG_5457" src="/static/images/20261128/IMG_5457.jpg" /></p>
 
 <h3>Day 1</h3>
 
-<p>今から描く</p>
+<p>この日は僕も「<a href="https://speakerdeck.com/codehex/yapc-tokyo-2026-pagi-net-quiche">PAGI で広がる Perl の Web 開発。quiche で HTTP/3 サーバーを作ってみた</a>」というテーマで登壇しました。ここでは、これまで Perl のウェブサーバに限界が見えていたところに、<a href="https://metacpan.org/pod/PAGI">PAGI</a> で明るい兆しが見えてきたことが嬉しく、PAGI にフォーカスした内容で話しました。</p>
+
+<p>他のトークもいくつか聞きましたが、AI やセキュリティといった話題が多く、時代を感じさせられましたね。</p>
+
+<p>個人的に好きだったトークは <a href="https://speakerdeck.com/skaji/cpm-v1">cpm v1</a> でした。ほぼ cpanm 一強の状態だったなかで、distribution 周りの難しい課題に向き合い、発表から 11 年ものあいだ根気強く開発を続けてついに v1 をリリースした <a href="https://x.com/shoichikaji">@shoichikaji</a> さんは流石だなと心の底から思いました。</p>
+
+<p>あるタイミングで、ラッキーなことに Larry Wall と再び撮影できる機会がありました！！嬉しいですね！！！
+みんなで沖縄の宣伝をしたり、Larry が実は日本へアニメの聖地巡礼に来ていると聞いて、本当に日本が好きなんだなと嬉しくなりました。永遠に我らのヒーローですね！</p>
+
+<p><img src="/static/images/20261128/HYMeREkawAAXGpw.jpeg" alt="" /></p>
 ]]></content>
 <id>tag:okinawa.pm.org,2026-11-28:entry-20261128.html</id>
 <published>2026-11-28T00:00:00Z</published>
-<updated>2026-11-28T08:52:00Z</updated>
+<updated>2026-11-28T09:26:27Z</updated>
 </entry>
 <entry>
 <title type="text">Okinawa.pm #5 を実施しました。</title>
