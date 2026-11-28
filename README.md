@@ -31,7 +31,8 @@ Okinawa.pm Webサイトビルドツール
 デプロイ
 --------
 
-`master` ブランチへ push（または PR をマージ）すると、GitHub Actions（`.github/workflows/deploy.yml`）が自動でサイトをビルドし、GitHub Pages（`okinawa.pm.org`）へデプロイします。
+- `master` ブランチへ push（または PR をマージ）すると、GitHub Actions（`.github/workflows/deploy.yml`）が自動でサイトをビルドし、`gh-pages` ブランチ経由で GitHub Pages（`okinawa.pm.org`）へデプロイします。
+- PR を作成・更新すると、GitHub Actions（`.github/workflows/pr-preview.yml`）が `https://okinawa.pm.org/pr-preview/pr-<番号>/` へプレビュー環境を自動デプロイし、PR に URL をコメントします（PR クローズ時に自動削除されます）。
 
 これは少し違うなと感じた場合
     
