@@ -1,0 +1,56 @@
+use HTML::Parser ();
+
+sub autolink {
+    my ($html) = @_;
+    return '' unless defined $html;
+
+    my %skip_tag = map { $_ => 1 } qw(a code pre script style textarea);
+    my $skip_depth = 0;
+    my $out = '';
+
+    my $p = HTML::Parser->new(
+        api_version => 3,
+        start_h => [sub {
+            my ($tag, $text) = @_;
+            $skip_depth++ if $skip_tag{lc $tag};
+            $out .= $text;
+        }, 'tagname, text'],
+        end_h => [sub {
+            my ($tag, $text) = @_;
+            $skip_depth-- if $skip_tag{lc $tag} && $skip_depth > 0;
+            $out .= $text;
+        }, 'tagname, text'],
+        text_h => [sub {
+            my ($text) = @_;
+            if ($skip_depth == 0) {
+                $text =~ s{(https?://(?:(?!&(?:quot|apos|lt|gt|#3[49]|#x2[27]);)[A-Za-z0-9\-._~:/?#\[\]\@!\$&'()*+,;=%])+)}{
+                    my $url = $1;
+                    my $trail = '';
+                    while ($url =~ s/([.,;:!?)])$//) {
+                        my $ch = $1;
+                        if ($ch eq ';' && $url =~ /&(?:amp|[A-Za-z0-9#]+)$/) {
+                            $url .= $ch;
+                            last;
+                        }
+                        if ($ch eq ')' && (() = $url =~ /\(/g) > (() = $url =~ /\)/g)) {
+                            $url .= $ch;
+                            last;
+                        }
+                        $trail = $ch . $trail;
+                    }
+                    qq{<a href="$url">$url</a>$trail};
+                }ge;
+            }
+            $out .= $text;
+        }, 'text'],
+        default_h => [sub {
+            my ($text) = @_;
+            $out .= $text;
+        }, 'text'],
+    );
+    $p->parse($html);
+    $p->eof;
+    return $out;
+}
+
+1;

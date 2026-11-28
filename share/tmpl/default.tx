@@ -6,6 +6,6 @@
 
 : around content -> {
 <article>
-<: $article.html_body() | mark_raw :>
+<: $article.html_body() | autolink | mark_raw :>
 </article>
 : }
