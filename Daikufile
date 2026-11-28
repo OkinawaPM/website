@@ -5,12 +5,17 @@ use MIME::Base64;
 use Git::Repository;
 use Plack::Runner;
 
-my $config = require './etc/config.pl';
-
-my $CIPHER = Crypt::CBC->new(
-    -key    => $config->{key},
-    -cipher => $config->{cipher}
-);
+my ($CONFIG, $CIPHER);
+my $load_config = sub {
+    return $CONFIG //= require './etc/config.pl';
+};
+my $load_cipher = sub {
+    my $config = $load_config->();
+    return $CIPHER //= Crypt::CBC->new(
+        -key    => $config->{key},
+        -cipher => $config->{cipher}
+    );
+};
 
 
 namespace site => sub {
@@ -45,10 +50,11 @@ namespace info => sub {
 
     desc 'アカウント情報表示';
     task view => sub {
+        my $config = $load_config->();
         unless (-e $info_file->('crypted')) {
             Git::Repository->run(clone => $config->{gist} => 'tmp');
         }
-        print $CIPHER->decrypt(decode_base64(path($info_file->('crypted'))->slurp));
+        print $load_cipher->()->decrypt(decode_base64(path($info_file->('crypted'))->slurp));
     };  
 
     desc 'アカウント情報暗号化保存';
@@ -57,7 +63,7 @@ namespace info => sub {
             unlink $info_file->('crypted');
         }
         my $fh = path($info_file->('crypted'))->filehandle({ locked => 1 }, '>>');
-        print $fh encode_base64($CIPHER->encrypt(path($info_file->('txt'))->slurp));
+        print $fh encode_base64($load_cipher->()->encrypt(path($info_file->('txt'))->slurp));
         close $fh;
     };  
 
