@@ -8,7 +8,7 @@
 </author>
 <generator uri="https://github.com/Songmu/p5-Riji" version="v1.2.0">Perl Riji</generator>
 <id>tag:okinawa.pm.org,2016-02-24:</id>
-<updated>2026-11-29T10:57:39Z</updated>
+<updated>2026-11-29T11:00:10Z</updated>
 <entry>
 <title type="text">YAPC::Tokyo 2026 に参加しました!</title>
 <link href="http://okinawa.pm.org/entry/20261128.html" />
@@ -73,15 +73,15 @@ Perlを通じて活動していった中で出会った Perlハッカー達と�
 
 <p>2 日目も盛りだくさんな<a href="https://fortee.jp/yapc-tokyo-2026/timetable">タイムテーブル</a>でした。</p>
 
-<p>朝 10 時からの Larry Wall の AMA が始まる前には、会場横で <a href="https://x.com/hkoba">@hkoba</a> さんと開発中の Perl デバッガについて意見交換をしていました。Perl API を Rust から使えるようにし、GPUI を使って Linux 上で動くデバッガアプリを見せてもらったのですが、クラスの情報をしっかりダンプできたり breakpoint で止められたりしていてすごかったです。</p>
+<p>ランチ休憩のあと、13:25 からの Larry Wall の AMA が始まる前には、会場横で <a href="https://x.com/hkoba">@hkoba</a> さんと開発中の Perl デバッガについて意見交換をしていました。Perl API を Rust から使えるようにし、GPUI を使って Linux 上で動くデバッガアプリを見せてもらったのですが、クラスの情報をしっかりダンプできたり breakpoint で止められたりしていてすごかったです。</p>
 
 <p><img src="/static/images/20261128/day2-hkoba-debugger.jpg" alt="@hkoba さんの開発中の Perl デバッガ" /></p>
 
-<p>続いて始まった Larry Wall の AMA では、好きな Perl モジュールが <a href="https://metacpan.org/pod/YAML">YAML</a> だったのが良かったです。ちなみに Raku では <a href="https://raku.land/cpan:MORITZ/JSON::Tiny">JSON::Tiny</a> が好きとのことでした。</p>
+<p>続いて 13:25 から始まった Larry Wall の AMA では、好きな Perl モジュールが <a href="https://metacpan.org/pod/YAML">YAML</a> だったのが良かったです。ちなみに Raku では <a href="https://raku.land/cpan:MORITZ/JSON::Tiny">JSON::Tiny</a> が好きとのことでした。</p>
 
-<p>14:00 からの「決勝戦 - コードゴルフコンテスト」には、我らの <a href="https://x.com/tompng">@tompng</a> さんが出場するとのことで応援に行きました。いくつか試合を見ていましたが、コードゴルフのシステムとして使われている <a href="https://perlbatross.kayac.com/contest/2026tokyo">Perlbatross</a> で問題が出題されて回答を提出する形式になっており、決勝戦は 1 人 10 分しか時間がないため、じっくり問題を読む暇もなさそうでした。いかに事前に SKILL を準備しているかが勝負を分けそうな雰囲気を感じてとても面白かったです。</p>
+<p>14:20 からの「決勝戦 - コードゴルフコンテスト Anybatross 2026」には、我らの <a href="https://x.com/tompng">@tompng</a> さんが出場するとのことで応援に行きました。いくつか試合を見ていましたが、コードゴルフのシステムとして使われている <a href="https://perlbatross.kayac.com/contest/2026tokyo">Perlbatross</a> で問題が出題されて回答を提出する形式になっており、決勝戦は 1 人 10 分しか時間がないため、じっくり問題を読む暇もなさそうでした。いかに事前に SKILL を準備しているかが勝負を分けそうな雰囲気を感じてとても面白かったです。</p>
 
-<p>続く Lightning Talk (LT) では、YAPC でおなじみのみなさん（中学 1 年生の方も含む！）が登壇していました。全体的にライトニングの名にふさわしいスピード感がありながらも、笑いもしっかりあり、技術的な内容もぎゅっと詰め込まれていて学びが多く面白かったです。</p>
+<p>続く 16:10 からの Lightning Talk (LT) では、YAPC でおなじみのみなさん（中学 1 年生の方も含む！）が登壇していました。全体的にライトニングの名にふさわしいスピード感がありながらも、笑いもしっかりあり、技術的な内容もぎゅっと詰め込まれていて学びが多く面白かったです。</p>
 
 <p>Sponsor LT では、さくらインターネットの <a href="https://x.com/kazeburo">@kazeburo</a> さんのトークがとても印象に残りました（<a href="https://x.com/codehex/status/2126952153667485941">当日のポスト</a>）。これからは目の前の課題を繰り返し解き続けるよりも、目線を一つレイヤー上げて本質的な課題を解くことが重要なのではないか、という話がとても良かったです。</p>
 
@@ -121,7 +121,7 @@ Perlを通じて活動していった中で出会った Perlハッカー達と�
 ]]></content>
 <id>tag:okinawa.pm.org,2026-11-28:entry-20261128.html</id>
 <published>2026-11-28T00:00:00Z</published>
-<updated>2026-11-29T10:57:39Z</updated>
+<updated>2026-11-29T11:00:10Z</updated>
 </entry>
 <entry>
 <title type="text">Okinawa.pm #5 を実施しました。</title>
