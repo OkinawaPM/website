@@ -8,7 +8,7 @@
 </author>
 <generator uri="https://github.com/Songmu/p5-Riji" version="v1.2.0">Perl Riji</generator>
 <id>tag:okinawa.pm.org,2016-02-24:</id>
-<updated>2026-11-29T09:09:22Z</updated>
+<updated>2026-11-29T10:43:49Z</updated>
 <entry>
 <title type="text">YAPC::Tokyo 2026 に参加しました!</title>
 <link href="http://okinawa.pm.org/entry/20261128.html" />
@@ -84,10 +84,28 @@ Perlを通じて活動していった中で出会った Perlハッカー達と�
 <p>Day 2 最後のゲストキーノートは、lestrrat さんのキャリアを振り返るトークでした。歴史上の人物たちを引き合いに出した「知的好奇心を持つからこそ行動力が生まれる」という話に強く共感しつつ、持つだけでなく深掘りすることの大切さも改めて感じました。法人設立の経験が JPA（Japan Perl Association）での YAPC 運営につながり、バー通いでの縁が映像制作や現在のメディア運営にも活きているなど、振り返ればすべてが「分散投資」だったという語りがとても面白かったです。最後は『図書館の魔女』からの引用で、自分の好奇心を受け止めて行動することの大切さを語って締めくくられており、素晴らしいキーノートでした。</p>
 
 <p><img src="/static/images/20261128/keynote-lestrrat.jpg" alt="lestrrat さんのゲストキーノート" /></p>
+
+<h4>クロージング</h4>
+
+<p>最後まで残ってクロージングも見てきましたが、YAPC のサマリを見てその規模感に驚かされました。さすが東京ですね！</p>
+
+<p><img src="/static/images/20261128/closing-summary.jpg" alt="YAPC::Tokyo 2026 サマリ" /></p>
+
+<p>また、10 年以上にわたって運営のリードを務めてきた <a href="https://x.com/karupanerura">@karupanerura</a> さんが今回で最後ということで、僕も感謝の寄せ書きを色紙に書かせていただきました。本当にありがとうございました、そしてお疲れ様でした！</p>
+
+<p><img src="/static/images/20261128/closing-karupanerura.jpg" alt="色紙贈呈の様子" /></p>
+
+<p>最後はクロージングの締めトーク。思わず泣きそうになりました。</p>
+
+<p><img src="/static/images/20261128/closing-1.jpg" alt="クロージング 1" /></p>
+
+<p><img src="/static/images/20261128/closing-2.jpg" alt="クロージング 2" /></p>
+
+<p><img src="/static/images/20261128/closing-3.jpg" alt="クロージング 3" /></p>
 ]]></content>
 <id>tag:okinawa.pm.org,2026-11-28:entry-20261128.html</id>
 <published>2026-11-28T00:00:00Z</published>
-<updated>2026-11-29T09:09:22Z</updated>
+<updated>2026-11-29T10:43:49Z</updated>
 </entry>
 <entry>
 <title type="text">Okinawa.pm #5 を実施しました。</title>
