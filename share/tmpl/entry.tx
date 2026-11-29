@@ -36,7 +36,7 @@
   </div>
   <dl class="meta">
       <dt class="author">created by</dt>
-      <dd class="author"><: $entry.created_by() :></dd>
+      <dd class="author"><: $entry.header('author') || $entry.created_by() :></dd>
       <dt class="time">created at</dt>
       <dd class="time"><time><: $entry.published_at().strftime('%Y-%m-%d %H:%M') :></time></dd>
       <dt class="author">last modified by</dt>
