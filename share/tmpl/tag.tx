@@ -4,6 +4,10 @@
 <: $tag.name :> | <: $blog.title :>
 : }
 
+: around canonical -> {
+  <link rel="canonical" href="<: site_url_for($blog.site_url, $tag.site_path) :>">
+: }
+
 : around content -> {
 <h1>Tag: <: $tag.name :></h1>
 <ul class="archives">

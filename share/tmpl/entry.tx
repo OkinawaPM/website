@@ -4,6 +4,10 @@
 <: $entry.title :> | <: $blog.title :>
 : }
 
+: around canonical -> {
+  <link rel="canonical" href="<: $entry.permalink :>">
+: }
+
 : around social_meta -> {
   <meta property="og:title" content="<: $entry.title :>">
   <meta property="og:type" content="article">
