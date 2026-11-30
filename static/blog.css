@@ -714,7 +714,13 @@ a.tweet-card-link-preview {
 }
 .blog-post-title {
   margin-bottom: 5px;
-  font-size: 30px;
+}
+.blog-post-title,
+.entry > h2:first-child {
+  font-size: clamp(1.625rem, 7.5vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 @media (max-width: 767px) {
   .blog-title {
@@ -724,12 +730,6 @@ a.tweet-card-link-preview {
   .blog-description {
     font-size: 16px;
     line-height: 1.6;
-  }
-  .blog-post-title,
-  .entry > h2:first-child {
-    font-size: clamp(19px, 5.7vw, 22px);
-    line-height: 1.25;
-    text-wrap: balance;
   }
 }
 .blog-post-meta {
