@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Okinawa Perl Mongers</title>
-<link rel="alternate" href="http://okinawa.pm.org/" />
-<link rel="self" type="application/atom+xml" href="http://okinawa.pm.org/atom.xml" />
+<link rel="alternate" href="https://okinawa.pm.org/" />
+<link rel="self" type="application/atom+xml" href="https://okinawa.pm.org/atom.xml" />
 <author>
 <name>masakyst</name>
 </author>
@@ -11,7 +11,7 @@
 <updated>2017-06-24T07:31:51Z</updated>
 <entry>
 <title type="text">Okinawa.pm #5 を実施しました。</title>
-<link href="http://okinawa.pm.org/entry/20170617.html" />
+<link href="https://okinawa.pm.org/entry/20170617.html" />
 <author>
 <name>yasu47b</name>
 </author>
@@ -186,7 +186,7 @@
 </entry>
 <entry>
 <title type="text">Okinawa.pm #4 を開催しました！</title>
-<link href="http://okinawa.pm.org/entry/20170401.html" />
+<link href="https://okinawa.pm.org/entry/20170401.html" />
 <author>
 <name>K</name>
 </author>
@@ -360,7 +360,7 @@
 </entry>
 <entry>
 <title type="text">Okinawa.pm #3 を開催しました！</title>
-<link href="http://okinawa.pm.org/entry/20170121.html" />
+<link href="https://okinawa.pm.org/entry/20170121.html" />
 <author>
 <name>K</name>
 </author>
@@ -454,7 +454,7 @@
 </entry>
 <entry>
 <title type="text">ハッカーズチャンプルーに参加しました！</title>
-<link href="http://okinawa.pm.org/entry/20130827.html" />
+<link href="https://okinawa.pm.org/entry/20130827.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -677,7 +677,7 @@
 </entry>
 <entry>
 <title type="text">ハッカーズチャンプルー 開催のお知らせ</title>
-<link href="http://okinawa.pm.org/entry/20130820.html" />
+<link href="https://okinawa.pm.org/entry/20130820.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -709,7 +709,7 @@
 </entry>
 <entry>
 <title type="text">Yomitan.pm設立しました！</title>
-<link href="http://okinawa.pm.org/entry/20121026.html" />
+<link href="https://okinawa.pm.org/entry/20121026.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -737,7 +737,7 @@ Yomitan.pmのメンバーになりたい方がいましたら、フォローし�
 </entry>
 <entry>
 <title type="text">Yomitan.pm #4 開催しました</title>
-<link href="http://okinawa.pm.org/entry/20140927.html" />
+<link href="https://okinawa.pm.org/entry/20140927.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -814,7 +814,7 @@ Yomitan.pmに少しでも目が止まれば、自分たちのローカルな地�
 </entry>
 <entry>
 <title type="text">Yomitan.pm #3 開催しました</title>
-<link href="http://okinawa.pm.org/entry/20130729.html" />
+<link href="https://okinawa.pm.org/entry/20130729.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -880,7 +880,7 @@ Yomitan.pmに少しでも目が止まれば、自分たちのローカルな地�
 </entry>
 <entry>
 <title type="text">Yomitan.pm #2 開催しました</title>
-<link href="http://okinawa.pm.org/entry/20130622.html" />
+<link href="https://okinawa.pm.org/entry/20130622.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -924,7 +924,7 @@ Yomitan.pmに少しでも目が止まれば、自分たちのローカルな地�
 </entry>
 <entry>
 <title type="text">Yomitan.pm #1 開催しました！</title>
-<link href="http://okinawa.pm.org/entry/20130520.html" />
+<link href="https://okinawa.pm.org/entry/20130520.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -980,7 +980,7 @@ Yomitan.pmに少しでも目が止まれば、自分たちのローカルな地�
 </entry>
 <entry>
 <title type="text">YAPC::Asia Tokyo 2015 に参加しました!</title>
-<link href="http://okinawa.pm.org/entry/20150823.html" />
+<link href="https://okinawa.pm.org/entry/20150823.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
@@ -1079,7 +1079,7 @@ YAPC::Asiaレベルになると、幾多の人々が関わりあうようにな�
 </entry>
 <entry>
 <title type="text">YAPC::Asia Tokyo 2013 に参加しました!</title>
-<link href="http://okinawa.pm.org/entry/20130924.html" />
+<link href="https://okinawa.pm.org/entry/20130924.html" />
 <author>
 <name>Masaaki Saito</name>
 </author>
