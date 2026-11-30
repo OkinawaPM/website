@@ -12,9 +12,7 @@
 :   for $blog.entries(limit => 1) -> $entry {
             <h2 class="blog-post-title"><a href="<: $entry.site_path | uri_for :>"><: $entry.title :></a></h2>
             <p class="blog-post-meta"><: $entry.published_at().strftime('%Y-%m-%d %H:%M') :> <a href="#"><: $blog.author :></a></p>
-            <p>
-            <: $entry.html_body_without_title() | autolink | mark_raw :>
-            </p>
+            <: $entry.html_body_without_title() | render_article_html | mark_raw :>
             <hr>
 :   }
 : }

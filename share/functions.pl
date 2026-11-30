@@ -83,4 +83,64 @@ sub autolink {
     return $out;
 }
 
+# Preserve the article's archived text and links without fetching a live post.
+# HTML::Parser locates whole elements; untouched markup stays byte-for-byte
+# identical, including escaped examples of an embed in code blocks.
+sub static_tweet_cards {
+    my ($html) = @_;
+    return '' unless defined $html;
+
+    my @replacements;
+    my $capture;
+    HTML::Parser->new(
+        api_version => 3,
+        start_h => [sub {
+            my ($tag, $attrs, $offset, $length) = @_;
+            if ($capture) {
+                $capture->{depth}++ if $capture->{tag} eq $tag;
+                return;
+            }
+            my $is_tweet = $tag eq 'blockquote'
+                && grep { $_ eq 'twitter-tweet' } split /\s+/, ($attrs->{class} // '');
+            my $is_widget = $tag eq 'script'
+                && ($attrs->{src} // '') =~ m{\A(?:https?:)?//platform\.(?:twitter|x)\.com/widgets\.js(?:[?#].*)?\z}i;
+            return unless $is_tweet || $is_widget;
+            $capture = {
+                tag => $tag, depth => 1, start => $offset, body_start => $offset + $length,
+            };
+        }, 'tagname, attr, offset, length'],
+        end_h => [sub {
+            my ($tag, $offset, $length) = @_;
+            return unless $capture && $capture->{tag} eq $tag;
+            return if --$capture->{depth};
+            my $replacement = '';
+            if ($tag eq 'blockquote') {
+                my $inner = substr($html, $capture->{body_start}, $offset - $capture->{body_start});
+                # Twitter's archived snippet puts the byline and status link
+                # after the final paragraph. Keep unfamiliar snippets intact.
+                my ($body, $credit) = $inner =~ m{\A(\s*<p\b.*</p>)(.*)\z}is;
+                $body //= $inner;
+                $replacement = qq{<figure class="tweet-card">\n}
+                    . qq{<div class="tweet-card-label">X / Twitter</div>\n}
+                    . qq{<blockquote>$body</blockquote>\n};
+                $replacement .= qq{<figcaption class="tweet-card-attribution">$credit</figcaption>\n}
+                    if defined $credit && $credit =~ /\S/;
+                $replacement .= '</figure>';
+            }
+            push @replacements, [$capture->{start}, $offset + $length - $capture->{start}, $replacement];
+            undef $capture;
+        }, 'tagname, offset, length'],
+    )->parse($html)->eof;
+
+    for my $range (reverse @replacements) {
+        substr($html, $range->[0], $range->[1], $range->[2]);
+    }
+    return $html;
+}
+
+sub render_article_html {
+    my ($html) = @_;
+    return static_tweet_cards(autolink($html));
+}
+
 1;

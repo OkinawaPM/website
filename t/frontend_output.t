@@ -77,4 +77,33 @@ ok(
     'archive navigation marks Archives as the current page',
 );
 
+my %tweet_cards = (
+    'entry/20170617.html' => 4,
+    'entry/20170401.html' => 12,
+    'entry/20170121.html' => 7,
+);
+my ($latest_entry) = path('blog/index.html')->slurp_utf8
+    =~ m{<h2 class="blog-post-title"><a href="\Q$base\E/(entry/[^"]+)"}s;
+ok($latest_entry, 'home identifies the latest entry');
+if ($latest_entry) {
+    my $latest_elements = elements("blog/$latest_entry");
+    $tweet_cards{'index.html'} = scalar grep {
+        $_->{tag} eq 'figure' && ($_->{class} // '') eq 'tweet-card'
+    } @$latest_elements;
+}
+for my $page (sort keys %tweet_cards) {
+    my $page_elements = elements("blog/$page");
+    my @cards = grep { $_->{tag} eq 'figure' && ($_->{class} // '') eq 'tweet-card' } @$page_elements;
+    is(scalar @cards, $tweet_cards{$page}, "$page renders all archived posts as static cards");
+    my @citations = grep { $_->{tag} eq 'figcaption' && ($_->{class} // '') eq 'tweet-card-attribution' } @$page_elements;
+    is(scalar @citations, scalar @cards, "$page preserves the author and original post link");
+}
+for my $page (path('blog')->children(qr/\.html\z/), path('blog/entry')->children(qr/\.html\z/)) {
+    my $page_elements = elements($page);
+    my @widgets = grep {
+        $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^(?:https?:)?//platform\.(?:twitter|x)\.com/widgets\.js\b}i
+    } @$page_elements;
+    is(scalar @widgets, 0, "$page does not load the official widget");
+}
+
 done_testing;

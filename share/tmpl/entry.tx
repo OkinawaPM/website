@@ -45,7 +45,7 @@
   </aside>
   : }
   <div class="entry">
-    <: $entry.html_body() | autolink | mark_raw :>
+    <: $entry.html_body() | render_article_html | mark_raw :>
   </div>
   <dl class="meta">
       <dt class="author">created by</dt>

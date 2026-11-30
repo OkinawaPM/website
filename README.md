@@ -35,6 +35,11 @@ Bootstrap 5.3.9 と jQuery 4.1.0 の配布ファイルを `share/static/` に配
 
     $ sh script/update-frontend-assets.sh
 
+X / Twitter の投稿カード
+--------------------------
+
+記事には投稿の引用本文と著者・日付・リンクを含む `<blockquote class="twitter-tweet">` を置きます。Riji がビルド時に引用を静的なカードに変換するため、公式 `widgets.js` は不要です。X への問い合わせは行わず、画像や動画は元の投稿へのリンクから確認できます。共有用の OGP / Twitter Card メタタグとは独立しています。
+
 デプロイ
 --------
 

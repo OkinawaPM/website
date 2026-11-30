@@ -112,7 +112,6 @@
 
     <script src="/static/js/jquery.min.js"></script>
     <script src="/static/js/bootstrap.bundle.min.js"></script>
-    <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 </body>
 </html>

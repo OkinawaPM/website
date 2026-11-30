@@ -10,6 +10,6 @@
 
 : around content -> {
 <article>
-<: $article.html_body() | autolink | mark_raw :>
+<: $article.html_body() | render_article_html | mark_raw :>
 </article>
 : }
