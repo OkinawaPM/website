@@ -151,6 +151,7 @@ h6, .h6 { font-size: 12px; }
   font-size: 16px;
   line-height: 1.7;
   letter-spacing: .03em;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 768px) {
   .blog-main { font-size: 17px; }
@@ -195,6 +196,24 @@ h6, .h6 { font-size: 12px; }
   font-size: 14.5px;
   line-height: 1.5;
   letter-spacing: .03em;
+  overflow-wrap: anywhere;
+}
+
+/* Keep fixed-size embeds inside the reading column, including injected widgets. */
+.blog-main iframe,
+.blog-main video {
+  max-width: 100%;
+}
+.blog-main .twitter-tweet,
+.blog-main .twitter-tweet-rendered,
+.blog-main twitter-widget {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.blog-main pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
 }
 
 /* Sidebar modules for boxing content */
@@ -251,6 +270,79 @@ h6, .h6 { font-size: 12px; }
 }
 
 
+
+/* Archive index */
+.archive-index {
+  line-height: 1.55;
+}
+.archive-title {
+  font-size: clamp(28px, 5vw, 36px);
+  margin-bottom: 1.5rem;
+}
+.archive-year {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: .75rem;
+  border-top: 1px solid #dce5ec;
+  padding: .85rem 0;
+}
+.archive-year-title {
+  margin: .45rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.archive-entries {
+  margin: 0;
+}
+.archive-row {
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem;
+  padding: .4rem 0;
+}
+.archive-row + .archive-row {
+  border-top: 1px solid #edf1f4;
+}
+.archive-row time {
+  color: #596671;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.archive-row a {
+  color: #28618e;
+  text-decoration: underline;
+  text-decoration-color: #a9c0d2;
+  text-underline-offset: .19em;
+}
+.archive-row a:hover,
+.archive-row a:focus-visible {
+  color: #17466a;
+  text-decoration-color: currentColor;
+}
+@media (max-width: 767.98px) {
+  .archive-page .blog-main,
+  .archive-page .blog-sidebar {
+    flex: 0 0 100%;
+    width: 100%;
+    margin-left: 0;
+  }
+  .archive-page .blog-post {
+    margin-bottom: 2rem;
+  }
+  .archive-year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+  .archive-year-title {
+    margin-top: 0;
+  }
+  .archive-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+}
 
 /* Pagination */
 .pager {
