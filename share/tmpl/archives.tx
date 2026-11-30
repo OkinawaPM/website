@@ -1,0 +1,42 @@
+: cascade base
+
+: around title -> {
+<: $article.title :> | <: $blog.title :>
+: }
+
+: around canonical -> {
+<link rel="canonical" href="<: $article.permalink :>">
+: }
+
+: around body_attrs -> {
+  class="archive-page"
+: }
+
+: around primary_nav -> {
+<nav class="blog-nav" aria-label="メインナビゲーション">
+  <a class="blog-nav-item" href="/">Home</a>
+  <a class="blog-nav-item active" href="/archives.html" aria-current="page">Archives</a>
+  <a class="blog-nav-item" href="https://okinawapm.connpass.com/">Events</a>
+</nav>
+: }
+
+: around sidebar_archives -> { }
+
+: around content -> {
+<section class="archive-index" aria-labelledby="archive-title">
+  <h2 id="archive-title" class="archive-title"><: $article.title :></h2>
+  : for archive_years($blog.entries()) -> $group {
+  <section class="archive-year" aria-labelledby="archive-year-<: $group.year :>">
+    <h3 id="archive-year-<: $group.year :>" class="archive-year-title"><: $group.year :></h3>
+    <ul class="archive-entries" role="list">
+      : for $group.entries -> $item {
+      <li class="archive-row">
+        <time datetime="<: $item.date :>"><: $item.month_day :></time>
+        <a href="<: $item.path | uri_for :>"><: $item.title :></a>
+      </li>
+      : }
+    </ul>
+  </section>
+  : }
+</section>
+: }

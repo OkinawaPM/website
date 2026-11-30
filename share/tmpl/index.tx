@@ -12,9 +12,22 @@
 :   for $blog.entries(limit => 1) -> $entry {
             <h2 class="blog-post-title"><a href="<: $entry.site_path | uri_for :>"><: $entry.title :></a></h2>
             <p class="blog-post-meta"><: $entry.published_at().strftime('%Y-%m-%d %H:%M') :> <a href="#"><: $blog.author :></a></p>
-            <p>
-            <: $entry.html_body_without_title() | autolink | mark_raw :>
-            </p>
+            <: render_article_html($entry.html_body_without_title(), $blog.base_dir) | mark_raw :>
             <hr>
+:   }
+: }
+
+: around pager -> {
+:   for $blog.entries(limit => 1) -> $entry {
+          <nav aria-label="記事のページ送り">
+            <ul class="pager">
+              : if $entry.prev() {
+              <li><a href="<: $entry.prev.site_path | uri_for :>">Previous</a></li>
+              : } else {
+              <li><span aria-disabled="true">Previous</span></li>
+              : }
+              <li><span aria-disabled="true">Next</span></li>
+            </ul>
+          </nav>
 :   }
 : }

@@ -56,6 +56,11 @@ jobs:
           chmod -R a+rX blog
           test -s blog/index.html
 
+      - name: Verify preview frontend output
+        env:
+          PREVIEW_BASE_PATH: /pr-preview/pr-${{ github.event.pull_request.number }}
+        run: PERL5LIB="$PWD/local/lib/perl5" PATH="$PWD/local/bin:$PATH" prove t/frontend_output.t
+
       - name: Deploy PR preview to gh-pages
         if: github.event.pull_request.head.repo.full_name == github.repository
         uses: peaceiris/actions-gh-pages@v4

@@ -20,19 +20,6 @@
 : }
 
 : around content -> {
-<nav>
-  <ul class="paginate">
-  : if $entry.prev() {
-    <li class="prev">prev: <a href="<: $entry.prev.site_path | uri_for :>"><: $entry.prev.title :></a>
-  : }
-  : if $entry.next() {
-    <li class="next">next: <a href="<: $entry.next.site_path | uri_for :>"><: $entry.next.title :></a>
-  : }
-  </ul>
-</nav>
-
-<br> 
-
 <article>
   : if $entry.tags().size() {
   <aside class="tags">
@@ -45,7 +32,7 @@
   </aside>
   : }
   <div class="entry">
-    <: $entry.html_body() | autolink | mark_raw :>
+    <: render_article_html($entry.html_body(), $blog.base_dir) | mark_raw :>
   </div>
   <dl class="meta">
       <dt class="author">created by</dt>
@@ -58,4 +45,21 @@
       <dd class="time"><: $entry.last_modified_at().strftime('%Y-%m-%d %H:%M') :></dd>
   </dl>
 </article>
+: }
+
+: around pager -> {
+          <nav aria-label="記事のページ送り">
+            <ul class="pager">
+              : if $entry.prev() {
+              <li><a href="<: $entry.prev.site_path | uri_for :>">Previous</a></li>
+              : } else {
+              <li><span aria-disabled="true">Previous</span></li>
+              : }
+              : if $entry.next() {
+              <li><a href="<: $entry.next.site_path | uri_for :>">Next</a></li>
+              : } else {
+              <li><span aria-disabled="true">Next</span></li>
+              : }
+            </ul>
+          </nav>
 : }
