@@ -29,6 +29,7 @@
   <title>
     <: block title -> { :><: $blog.title :><: } :>
   </title>
+  : block social_meta -> { }
 </head>
 <body>
 

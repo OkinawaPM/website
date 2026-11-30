@@ -1,4 +1,11 @@
 use HTML::Parser ();
+use URI ();
+
+sub og_image_url {
+    my ($site_url, $image_path) = @_;
+    $image_path ||= '/static/images/okinawapm.png';
+    return URI->new_abs($image_path, $site_url)->as_string;
+}
 
 sub autolink {
     my ($html) = @_;
