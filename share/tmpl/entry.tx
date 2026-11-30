@@ -4,6 +4,21 @@
 <: $entry.title :> | <: $blog.title :>
 : }
 
+: around canonical -> {
+  <link rel="canonical" href="<: $entry.permalink :>">
+: }
+
+: around social_meta -> {
+  <meta property="og:title" content="<: $entry.title :>">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="<: $entry.permalink :>">
+  <meta property="og:site_name" content="<: $blog.title :>">
+  <meta property="og:image" content="<: og_image_url($blog.site_url, $entry.header('og_image')) :>">
+  <meta property="og:image:alt" content="<: $entry.header('og_image_alt') || $blog.title :>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<: og_image_url($blog.site_url, $entry.header('og_image')) :>">
+: }
+
 : around content -> {
 <nav>
   <ul class="paginate">

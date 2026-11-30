@@ -1,4 +1,16 @@
 use HTML::Parser ();
+use URI ();
+
+sub site_url_for {
+    my ($site_url, $path) = @_;
+    $path =~ s{^/(?!/)}{};
+    return URI->new_abs($path, $site_url)->as_string;
+}
+
+sub og_image_url {
+    my ($site_url, $image_path) = @_;
+    return site_url_for($site_url, $image_path || '/static/images/okinawapm.png');
+}
 
 sub autolink {
     my ($html) = @_;

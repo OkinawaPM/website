@@ -113,6 +113,9 @@ namespace site => sub {
         my $riji_yml = path('riji.yml');
         my $orig_yml = $riji_yml->slurp_utf8;
         my $preview_yml = $orig_yml;
+        my ($site_url) = $orig_yml =~ /^site_url:\s*['"]?([^'"\s]+)['"]?/m;
+        die "site_url is required in riji.yml\n" unless $site_url;
+        $site_url =~ s!/$!!;
         if ($preview_yml =~ /^branch:/m) {
             $preview_yml =~ s/^branch:.*$/branch:   'HEAD'/m;
         } else {
@@ -148,8 +151,9 @@ namespace site => sub {
             return unless $file->basename =~ /\.html$/;
             my $html = $file->slurp_utf8;
             $html =~ s{(\b(?:href|src|action)=["'])/(?!/)(?!\Q$base_no_slash\E(?:/|["']))}{$1$base_path/}gi;
-            $html =~ s{(<head\b[^>]*>)}{$1\n    <meta name="robots" content="noindex, nofollow">}i
-                unless $html =~ /name=["']robots["']/i;
+            $html =~ s{(<meta (?:property="og:image"|name="twitter:image") content=")\Q$site_url\E(/static/)}{$1$site_url$base_path$2}g;
+            $html =~ s{(<meta name="robots" content=")[^"]*(")}{$1noindex, nofollow$2}i
+                or $html =~ s{(<head\b[^>]*>)}{$1\n    <meta name="robots" content="noindex, nofollow">}i;
             $file->spew_utf8($html);
         }, { recurse => 1 });
     };

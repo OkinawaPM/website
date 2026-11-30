@@ -4,6 +4,10 @@
 <: $article.title :> | <: $blog.title :>
 : }
 
+: around canonical -> {
+  <link rel="canonical" href="<: $article.permalink :>">
+: }
+
 : around content -> {
 <article>
 <: $article.html_body() | autolink | mark_raw :>
