@@ -31,7 +31,7 @@ Okinawa.pm Webサイトビルドツール
 フロントエンドの依存ファイル
 --------------------------
 
-Bootstrap 5.3.9 と jQuery 4.1.0 の配布ファイルを `share/static/` に配置しています。バージョンを更新するときは `script/update-frontend-assets.sh` の指定を変更し、次を実行して生成されたファイルをコミットします。
+Bootstrap 5.3.9 の配布ファイルを `share/static/` に配置しています。バージョンを更新するときは `script/update-frontend-assets.sh` の指定を変更し、次を実行して生成されたファイルをコミットします。
 
     $ sh script/update-frontend-assets.sh
 

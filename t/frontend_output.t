@@ -34,8 +34,8 @@ for my $page (qw(index.html archives.html entry/20170617.html entry/20170401.htm
         grep { $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^/(?!/)} } @$elements;
     is_deeply(
         \@scripts,
-        ["$base/static/js/jquery.min.js", "$base/static/js/bootstrap.bundle.min.js"],
-        "$page loads the local frontend libraries from the preview path",
+        ["$base/static/js/bootstrap.bundle.min.js"],
+        "$page loads Bootstrap without jQuery from the preview path",
     );
 }
 
@@ -50,9 +50,11 @@ is($toggle->{'data-bs-target'}, '#okinawa-about', 'control points to sidebar con
 my ($content) = grep { ($_->{id} // '') eq 'okinawa-about' } @$home;
 like($content->{class}, qr/\bcollapse\b/, 'sidebar content is collapsible');
 
-for my $asset (qw(css/bootstrap.min.css js/bootstrap.bundle.min.js js/jquery.min.js)) {
+for my $asset (qw(css/bootstrap.min.css js/bootstrap.bundle.min.js)) {
     ok(-s "blog/static/$asset", "$asset is present in the generated site");
 }
+
+ok(!-e 'blog/static/js/jquery.min.js', 'jQuery is not present in the generated site');
 
 my $member = elements('blog/members/adokoy001/index.html');
 ok(
