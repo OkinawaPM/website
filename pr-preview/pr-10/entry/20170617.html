@@ -2,7 +2,6 @@
 <html lang="ja">
     <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="">
@@ -12,21 +11,8 @@
     -->
   <link rel="alternate" type="application/atom+xml" title="Atom" href="/pr-preview/pr-10/atom.xml">
   
-    <!-- Bootstrap core CSS -->
-    <link href="/pr-preview/pr-10/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/pr-preview/pr-10/static/blog.css?v=d1c50fecd7ac" rel="stylesheet">
 
-    <!-- Custom styles for this template -->
-    <link href="/pr-preview/pr-10/static/blog.css?v=01f44dd270c5" rel="stylesheet">
-
-    <!-- Just for debugging purposes. Don't actually copy this line! -->
-    <!--[if lt IE 9]><script src="assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
-
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
- 
   <title>
     Okinawa.pm #5 を実施しました。 | Okinawa Perl Mongers
 
@@ -58,12 +44,12 @@
 
       <div class="blog-header">
         <h1 class="blog-title">Okinawa Perl Mongers</h1>
-        <p class="lead blog-description">沖縄県本島を中心とした、Perlユーザのグループです。</p>
+        <p class="blog-description">沖縄県本島を中心とした、Perlユーザのグループです。</p>
       </div>
 
-      <div class="row">
+      <div class="blog-layout">
 
-        <div class="col-sm-8 blog-main">
+        <div class="blog-main">
 
           <div class="blog-post">
 <nav>
@@ -277,22 +263,32 @@
 
         </div><!-- /.blog-main -->
 
-        <div class="col-sm-3 offset-sm-1 blog-sidebar">
-          <div class="sidebar-module sidebar-module-inset">
-            <h4><span class="sidebar-about-label">Okinawa.pm</span><button class="sidebar-about-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#okinawa-about" aria-expanded="false" aria-controls="okinawa-about">Okinawa.pm</button></h4>
-            <div class="collapse" id="okinawa-about">
-            <p>
+        <div class="blog-sidebar">
+          <details class="sidebar-module sidebar-module-inset sidebar-about-mobile">
+            <summary class="sidebar-about-toggle">Okinawa.pm</summary>
+                        <p>
             沖縄県本島を中心とするPerl ユーザのコミュニティ形成を目指す非営利の団体です。
             主な活動内容はプログラミング言語 Perl に関係するメンバー主催の勉強会やインターネット上での啓蒙活動や情報交換です。
             どなたでも無料で参加できます。連絡先/情報発信は、
             <a href="https://okinawapm.connpass.com/">connpass</a>
             です。
             </p>
-            </div>
+
+          </details>
+          <div class="sidebar-module sidebar-module-inset sidebar-about-desktop">
+            <h4>Okinawa.pm</h4>
+                        <p>
+            沖縄県本島を中心とするPerl ユーザのコミュニティ形成を目指す非営利の団体です。
+            主な活動内容はプログラミング言語 Perl に関係するメンバー主催の勉強会やインターネット上での啓蒙活動や情報交換です。
+            どなたでも無料で参加できます。連絡先/情報発信は、
+            <a href="https://okinawapm.connpass.com/">connpass</a>
+            です。
+            </p>
+
           </div>
           <div class="sidebar-module">
             <h4>Archives</h4>
-            <ol class="list-unstyled">
+            <ol class="sidebar-links" role="list">
                 <li><time>2017-06-17</time> <a href="/pr-preview/pr-10/entry/20170617.html"> Okinawa.pm #5 を実施しました。</a></li>
                 <li><time>2017-04-05</time> <a href="/pr-preview/pr-10/entry/20170401.html"> Okinawa.pm #4 を開催しました！</a></li>
                 <li><time>2017-01-21</time> <a href="/pr-preview/pr-10/entry/20170121.html"> Okinawa.pm #3 を開催しました！</a></li>
@@ -309,26 +305,23 @@
           </div>
           <div class="sidebar-module">
             <h4>Elsewhere</h4>
-            <ol class="list-unstyled">
+            <ol class="sidebar-links" role="list">
               <li><a href="https://okinawapm.connpass.com/">Events</a></li>
               <li><a href="https://github.com/OkinawaPM">GitHub</a></li>
             </ol>
           </div>
         </div><!-- /.blog-sidebar -->
 
-      </div><!-- /.row -->
+      </div><!-- /.blog-layout -->
 
     </div><!-- /.container -->
 
     <div class="blog-footer">
-      <p>Blog template built for <a href="http://getbootstrap.com">Bootstrap</a> by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+      <p>Based on the original <a href="https://getbootstrap.com/">Bootstrap</a> blog template by <a href="https://twitter.com/mdo">@mdo</a>.</p>
       <p>
         <a href="#">Back to top</a>
       </p>
     </div>
-
-
-    <script src="/pr-preview/pr-10/static/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -1,35 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta name="robots" content="noindex, nofollow">
-    <link href="/pr-preview/pr-10/static/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>adokoy | Okinawa.pm</title>
     <style>
+      *, *::before, *::after { box-sizing: border-box; }
       body {
+        margin: 0;
+        overflow-wrap: anywhere;
         font-family: -apple-system, BlinkMacSystemFont, Inter, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "BIZ UDPGothic", sans-serif;
         font-size: 14px;
         line-height: 1.42857143;
         letter-spacing: .03em;
         color: rgba(3, 10, 18, .87);
       }
-      .container-fluid { display: flow-root; padding-right: 15px; padding-left: 15px; }
-      .bg-info { background-color: #d9edf7 !important; }
-      h1, h2 { margin-top: 20px; margin-bottom: 10px; line-height: 1.1; }
+      .member-header { display: flow-root; padding-right: 15px; padding-left: 15px; }
+      .member-header { background-color: #d9edf7; }
+      h1, h2 { font-weight: 500; margin-top: 20px; margin-bottom: 10px; line-height: 1.1; }
       h1 { font-size: 36px; }
       h2 { font-size: 30px; }
-      p, ul { margin-bottom: 10px; }
+      p, ul { margin: 0 0 10px; }
+      .member-table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+      .member-table th, .member-table td { border: 1px solid #dee2e6; padding: .5rem; vertical-align: top; text-align: left; }
+      @media (max-width: 575px) {
+        .member-table th { width: 28%; overflow-wrap: normal; }
+      }
       a { color: #428bca; text-decoration: none; }
       a:hover { color: #2a6496; text-decoration: underline; }
     </style>
   </head>
   <body>
 
-    <div class="container-fluid bg-info">
+    <div class="member-header">
       <h1> adokoy </h1>
       <p> Yokoda Toshiaki </p>
     </div>
 
     <h2> Profile </h2>
-    <table class="table table-bordered">
+    <table class="member-table">
 
       <tr>
 	<th>
