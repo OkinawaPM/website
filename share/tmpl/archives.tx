@@ -28,7 +28,7 @@
   : for archive_years($blog.entries()) -> $group {
   <section class="archive-year" aria-labelledby="archive-year-<: $group.year :>">
     <h3 id="archive-year-<: $group.year :>" class="archive-year-title"><: $group.year :></h3>
-    <ul class="archive-entries list-unstyled" role="list">
+    <ul class="archive-entries" role="list">
       : for $group.entries -> $item {
       <li class="archive-row">
         <time datetime="<: $item.date :>"><: $item.month_day :></time>

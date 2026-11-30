@@ -28,12 +28,10 @@ Okinawa.pm Webサイトビルドツール
 
 `CNAME` や `perl_mongers.xml` などの静的ファイルは `public/` に配置されており、ビルド時に `blog/` へコピーされます。
 
-フロントエンドの依存ファイル
+フロントエンド
 --------------------------
 
-Bootstrap 5.3.9 の配布ファイルを `share/static/` に配置しています。バージョンを更新するときは `script/update-frontend-assets.sh` の指定を変更し、次を実行して生成されたファイルをコミットします。
-
-    $ sh script/update-frontend-assets.sh
+共通スタイルは `share/static/blog.css` にあります。外部の CSS フレームワークやリセットは使わず、余白やボックスサイズなど、サイトに必要なベーススタイルだけを定義しています。スマートフォンの概要欄は HTML 標準の `<details>` で開閉します。旧テンプレートの出典とライセンスは残しています。
 
 X / Twitter の投稿カード
 --------------------------

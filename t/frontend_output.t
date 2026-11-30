@@ -31,11 +31,11 @@ for my $page (qw(index.html archives.html entry/20170617.html entry/20170401.htm
         "$page loads the current content-versioned stylesheet",
     );
     my @scripts = map { $_->{src} }
-        grep { $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^/(?!/)} } @$elements;
+        grep { $_->{tag} eq 'script' && defined $_->{src} } @$elements;
     is_deeply(
         \@scripts,
-        ["$base/static/js/bootstrap.bundle.min.js"],
-        "$page loads Bootstrap without jQuery from the preview path",
+        [],
+        "$page does not load any site JavaScript",
     );
 }
 
@@ -43,23 +43,34 @@ my $home = elements('blog/index.html');
 my ($home_pager) = path('blog/index.html')->slurp_utf8 =~ m{<ul class="pager">(.*?)</ul>}s;
 like($home_pager, qr{<a href="\Q$base\E/entry/[^\"]+">Previous</a>}, 'home links to the previous entry');
 like($home_pager, qr{<span aria-disabled="true">Next</span>}, 'home shows Next as disabled at the newest entry');
-my ($toggle) = grep { ($_->{'data-bs-toggle'} // '') eq 'collapse' } @$home;
-ok($toggle, 'sidebar has a collapse control');
-is($toggle->{'aria-expanded'}, 'false', 'sidebar is initially collapsed');
-is($toggle->{'data-bs-target'}, '#okinawa-about', 'control points to sidebar content');
-my ($content) = grep { ($_->{id} // '') eq 'okinawa-about' } @$home;
-like($content->{class}, qr/\bcollapse\b/, 'sidebar content is collapsible');
+my ($disclosure) = grep { $_->{tag} eq 'details' && ($_->{class} // '') =~ /\bsidebar-about-mobile\b/ } @$home;
+ok($disclosure, 'mobile sidebar uses a native disclosure');
+ok(!exists $disclosure->{open}, 'mobile sidebar is initially closed');
+ok(
+    scalar(grep { $_->{tag} eq 'summary' && ($_->{class} // '') eq 'sidebar-about-toggle' } @$home),
+    'the disclosure has a native toggle',
+);
+ok(
+    scalar(grep { ($_->{class} // '') =~ /\bsidebar-about-desktop\b/ } @$home),
+    'desktop has an always-visible version of the same overview',
+);
 
-for my $asset (qw(css/bootstrap.min.css js/bootstrap.bundle.min.js)) {
-    ok(-s "blog/static/$asset", "$asset is present in the generated site");
+for my $asset (qw(css/bootstrap.min.css js/bootstrap.bundle.min.js js/jquery.min.js)) {
+    ok(!-e "blog/static/$asset", "$asset is not included in the generated site");
 }
-
-ok(!-e 'blog/static/js/jquery.min.js', 'jQuery is not present in the generated site');
 
 my $member = elements('blog/members/adokoy001/index.html');
 ok(
-    scalar(grep { ($_->{href} // '') eq "$base/static/css/bootstrap.min.css" } @$member),
-    'member page uses the same preview stylesheet',
+    scalar(grep { $_->{tag} eq 'meta' && ($_->{name} // '') eq 'viewport' } @$member),
+    'member page sets a responsive viewport',
+);
+ok(
+    scalar(grep { $_->{tag} eq 'table' && ($_->{class} // '') eq 'member-table' } @$member),
+    'member page uses its own table styling',
+);
+ok(
+    !scalar(grep { ($_->{href} // '') =~ /bootstrap\.min\.css/ } @$member),
+    'member page does not load Bootstrap',
 );
 
 my $archive = elements('blog/archives.html');
@@ -71,7 +82,7 @@ ok(@years > 1 && @years == scalar(keys %{ { map { $_ => 1 } @years } }), 'each a
 
 my @archive_links = map { $_->{href} }
     grep { $_->{tag} eq 'a' && ($_->{href} // '') =~ m{^\Q$base\E/entry/} } @$archive;
-my ($home_sidebar) = path('blog/index.html')->slurp_utf8 =~ m{<ol class="list-unstyled">(.*?)</ol>}s;
+my ($home_sidebar) = path('blog/index.html')->slurp_utf8 =~ m{<ol class="sidebar-links" role="list">(.*?)</ol>}s;
 my @sidebar_links = $home_sidebar =~ m{<a href="(\Q$base\E/entry/[^"]+)"}g;
 ok(@sidebar_links > 0, 'home retains the archive sidebar');
 is_deeply(\@archive_links, \@sidebar_links, 'archive shows every post exactly once and in source order');
@@ -109,6 +120,8 @@ for my $page (sort keys %tweet_cards) {
 }
 for my $page (path('blog')->children(qr/\.html\z/), path('blog/entry')->children(qr/\.html\z/)) {
     my $page_elements = elements($page);
+    my @framework = grep { ($_->{src} // $_->{href} // '') =~ m{/static/(?:css|js)/(?:bootstrap|jquery)[^/]*}i } @$page_elements;
+    is(scalar @framework, 0, "$page does not reference Bootstrap or jQuery");
     my @widgets = grep {
         $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^(?:https?:)?//platform\.(?:twitter|x)\.com/widgets\.js\b}i
     } @$page_elements;
