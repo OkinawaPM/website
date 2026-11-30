@@ -162,6 +162,17 @@ h6, .h6 { font-size: 12px; }
   font-size: 14px;
   line-height: 1.5;
 }
+.blog-post dl.meta {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #697073;
+}
+.blog-post dl.meta dt {
+  font-weight: 500;
+}
+.blog-post dl.meta dd {
+  margin-bottom: 0;
+}
 .blog-main table:not(.table) {
   font-size: 14px;
   line-height: 1.5;
