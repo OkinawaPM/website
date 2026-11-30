@@ -1,5 +1,6 @@
 use strict;
 use warnings;
+use utf8;
 use Test::More;
 use Digest::SHA qw(sha256_hex);
 use Path::Tiny;
@@ -126,4 +127,9 @@ my $article_4 = elements('blog/entry/20170401.html');
 ok(scalar(grep { ($_->{class} // '') eq 'tweet-card-link-preview' && ($_->{href} // '') eq 'https://t.co/SDbVZbK291' } @$article_4),
     'renders the archived public link preview');
 
+ok(scalar(grep { ($_->{class} // '') eq 'tweet-card-x-link' && ($_->{href} // '') eq 'https://twitter.com/perlackline/status/876115309777768448' } @$article_5),
+    'the top X icon links to the original post');
+my $article_5_html = path('blog/entry/20170617.html')->slurp_utf8;
+like($article_5_html, qr{<span class="tweet-card-stat-count">11</span> いいね},
+    'rendered stats use the archived engagement snapshot');
 done_testing;

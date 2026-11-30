@@ -160,13 +160,26 @@ sub _render_tweet_link {
         . qq{</span></a>};
 }
 
+# Adapted from astro-tweet-card's Header and Actions (MIT).
+# See static/licenses/astro-tweet-card.txt for the upstream notice.
+my $tweet_x_icon = q{<svg class="tweet-card-x-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>};
+
+sub _tweet_stat {
+    my ($count, $label) = @_;
+    return qq{<span class="tweet-card-action-stat"><span aria-hidden="true">—</span><span class="visually-hidden">不明：</span>$label</span>}
+        unless defined $count && !ref $count && $count =~ /\A[0-9]{1,12}\z/;
+    my $shown = $count >= 1_000_000 ? sprintf('%.1fM', $count / 1_000_000)
+        : $count >= 1_000 ? sprintf('%.1fK', $count / 1_000) : $count;
+    return qq{<span class="tweet-card-action-stat"><span class="tweet-card-stat-count">$shown</span> $label</span>};
+}
+
 sub _render_tweet_card {
     my ($inner, $assets) = @_;
     # Twitter's archived snippet puts the byline and status link after
     # the final paragraph. Preserve unfamiliar snippets without guessing.
     my ($body, $credit) = $inner =~ m{\A(\s*<p\b.*</p>)(.*)\z}is;
     $body //= $inner;
-    my $head = q{<div class="tweet-card-header"><span class="tweet-card-platform" role="img" aria-label="X / Twitter">X</span></div>};
+    my $head = qq{<div class="tweet-card-header"><span class="tweet-card-x-link" role="img" aria-label="X">$tweet_x_icon</span></div>};
     my $footer = defined $credit && $credit =~ /\S/
         ? qq{<figcaption class="tweet-card-attribution">$credit</figcaption>} : '';
     my ($gallery, $link_preview) = ('', '');
@@ -184,7 +197,7 @@ sub _render_tweet_card {
         $head = '<div class="tweet-card-header">'
             . $badge
             . qq{<div class="tweet-card-author"><strong>$display_name</strong><span>\@$handle</span></div>}
-            . q{<span class="tweet-card-platform" role="img" aria-label="X / Twitter">X</span></div>};
+            . qq{<a href="$status" class="tweet-card-x-link" aria-label="Xで元の投稿を見る">$tweet_x_icon</a></div>};
         $gallery = _render_tweet_gallery($entry->{media});
         $link_preview = _render_tweet_link($entry->{link}, $body);
         if ($link_preview ne '') {
@@ -196,8 +209,13 @@ sub _render_tweet_card {
         if ($gallery ne '') {
             $body =~ s{<a\b[^>]*>pic\.twitter\.com/[A-Za-z0-9]+</a>}{}gi;
         }
-        $footer = qq{<figcaption class="tweet-card-attribution"><span>$date</span>}
-            . qq{<a href="$status" class="tweet-card-source">Xで元の投稿を見る <span aria-hidden="true">\x{2197}</span></a></figcaption>};
+        my $engagement = $entry->{engagement} // {};
+        $footer = qq{<figcaption class="tweet-card-attribution">}
+            . qq{<div class="tweet-card-info"><a href="$status" class="tweet-card-date">$date</a></div>}
+            . q{<div class="tweet-card-actions">}
+            . _tweet_stat($engagement->{replies}, 'リプライ')
+            . _tweet_stat($engagement->{likes}, 'いいね')
+            . qq{<a href="$status" class="tweet-card-source" aria-label="Xで元の投稿を見る">Xで見る</a></div></figcaption>};
     }
     return qq{<figure class="tweet-card">\n$head\n<blockquote>$body</blockquote>\n$gallery\n$link_preview\n$footer\n</figure>};
 }

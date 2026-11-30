@@ -20,7 +20,7 @@ is(scalar @cards, 2, 'renders both posts');
 like($cards[0], qr{<strong>著者</strong><span>\@name</span>}, 'archived display name and handle form the header');
 like($cards[0], qr{<p lang="ja" dir="ltr">投稿 &amp; <a href="https://t.co/link">リンク</a></p>},
     'preserves multibyte quote and inline links');
-like($cards[0], qr{<figcaption[^>]+><span>2017年4月1日</span><a href="https://twitter.com/name/status/123"},
+like($cards[0], qr{<figcaption[^>]+><div class="tweet-card-info"><a href="https://twitter.com/name/status/123" class="tweet-card-date">2017年4月1日</a>},
     'preserves the archived date and original status link');
 unlike($rendered, qr{<script async src="//platform.twitter.com/widgets.js"}, 'drops the official loader');
 ok(index($rendered, $escaped) >= 0 && index($rendered, $unrelated) >= 0,
@@ -65,5 +65,11 @@ my $formatted = static_tweet_cards($packed, { 123 => { link => {
 like($formatted, qr{</a> <a href="https://t.co/last">}, 'adjacent links do not run together');
 my @link_urls = $formatted =~ m{href="https://t.co/link"}g;
 is(scalar @link_urls, 1, 'replaces a raw URL with its preview without duplicating the link');
+
+like($cards[0], qr{<a href="https://twitter.com/name/status/123" class="tweet-card-x-link"[^>]*><svg class="tweet-card-x-logo"}, 'X logo links to the original post');
+my $activity = static_tweet_cards($tweet, { 123 => { engagement => { replies => 0, likes => 5050 } } });
+like($activity, qr{<div class="tweet-card-actions"><span class="tweet-card-action-stat"><span class="tweet-card-stat-count">0</span> リプライ}, 'real zero is not confused with an unknown reply count');
+like($activity, qr{<span class="tweet-card-stat-count">5\.0K</span> いいね}, 'compact like counts use the reference presentation');
+like($cards[0], qr{<span class="visually-hidden">不明：</span>いいね}, 'unknown engagement is not invented');
 
 done_testing;
