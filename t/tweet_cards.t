@@ -17,7 +17,7 @@ my $input = "前の本文\n$tweet\n$script\n$escaped\n$unrelated\n$tweet\n後の
 my $rendered = static_tweet_cards($input);
 my @cards = $rendered =~ m{<figure class="tweet-card">.*?</figure>}sg;
 is(scalar @cards, 2, 'renders both posts');
-like($cards[0], qr{<strong>著者</strong><span>\@name</span>}, 'archived display name and handle form the header');
+like($cards[0], qr{<strong>著者</strong></span><span class="tweet-card-handle">\@name</span>}, 'archived display name and handle form the header');
 like($cards[0], qr{<p lang="ja" dir="ltr">投稿 &amp; <a href="https://t.co/link">リンク</a></p>},
     'preserves multibyte quote and inline links');
 like($cards[0], qr{<figcaption[^>]+><div class="tweet-card-info"><a href="https://twitter.com/name/status/123" class="tweet-card-date">2017年4月1日</a>},
@@ -74,5 +74,12 @@ like($cards[0], qr{<span class="visually-hidden">不明：</span>いいね}, 'un
 
 like($cards[0], qr{<a class="tweet-card-privacy-link" href="https://help\.x\.com/en/x-for-websites-ads-info-and-privacy" target="_blank" rel="noopener noreferrer" aria-label="[^"]+"><svg class="tweet-card-info-icon"},
     'date row includes the reference privacy link and accessible info icon');
+
+my $verified = static_tweet_cards($tweet, { 123 => { blue_verified => JSON::PP::true() } });
+like($verified, qr{<strong>著者</strong><svg class="tweet-card-verified"[^>]+aria-label="Xの青バッジ"}, 'verified blue badge follows the display name');
+for my $flag (undef, JSON::PP::false(), 'true') {
+    unlike(static_tweet_cards($tweet, { 123 => { blue_verified => $flag } }), qr{tweet-card-verified},
+        'unverified, unknown or nonboolean values do not render blue badges');
+}
 
 done_testing;

@@ -132,4 +132,7 @@ ok(scalar(grep { ($_->{class} // '') eq 'tweet-card-x-link' && ($_->{href} // ''
 my $article_5_html = path('blog/entry/20170617.html')->slurp_utf8;
 like($article_5_html, qr{<span class="tweet-card-stat-count">11</span> いいね},
     'rendered stats use the archived engagement snapshot');
+like($article_5_html, qr{<strong>八雲アナグラ</strong><svg class="tweet-card-verified"}, 'the verified author has a badge next to their display name');
+my @blue_badges = $article_5_html =~ m{<svg class="tweet-card-verified"}g;
+is(scalar @blue_badges, 1, 'no badge is guessed for the other archived authors');
 done_testing;
