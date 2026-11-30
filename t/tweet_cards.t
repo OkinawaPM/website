@@ -14,13 +14,17 @@ my $escaped = '<pre>&lt;script src="//platform.twitter.com/widgets.js"&gt;&lt;/s
 my $unrelated = '<blockquote><p>通常の引用</p></blockquote><script src="/a.js"></script>'
     . '<iframe src="https://www.slideshare.net/embed"></iframe>';
 my $input = "前の本文\n$tweet\n$script\n$escaped\n$unrelated\n$tweet\n後の本文";
-my $expected = '<figure class="tweet-card">' . "\n"
-    . '<div class="tweet-card-label">X / Twitter</div>' . "\n"
-    . '<blockquote><p lang="ja" dir="ltr">投稿 &amp; <a href="https://t.co/link">リンク</a></p></blockquote>' . "\n"
-    . '<figcaption class="tweet-card-attribution">&mdash; 著者 (@name) <a href="https://twitter.com/name/status/123">2017年4月1日</a></figcaption>' . "\n"
-    . '</figure>';
-is(static_tweet_cards($input), "前の本文\n$expected\n\n$escaped\n$unrelated\n$expected\n後の本文",
-    'multibyte content, attribution and links are preserved; only the widget script is dropped');
+my $rendered = static_tweet_cards($input);
+my @cards = $rendered =~ m{<figure class="tweet-card">.*?</figure>}sg;
+is(scalar @cards, 2, 'renders both posts');
+like($cards[0], qr{<strong>著者</strong><span>\@name</span>}, 'archived display name and handle form the header');
+like($cards[0], qr{<p lang="ja" dir="ltr">投稿 &amp; <a href="https://t.co/link">リンク</a></p>},
+    'preserves multibyte quote and inline links');
+like($cards[0], qr{<figcaption[^>]+><span>2017年4月1日</span><a href="https://twitter.com/name/status/123"},
+    'preserves the archived date and original status link');
+unlike($rendered, qr{<script async src="//platform.twitter.com/widgets.js"}, 'drops the official loader');
+ok(index($rendered, $escaped) >= 0 && index($rendered, $unrelated) >= 0,
+    'leaves code examples, regular blockquotes and other embeds unchanged');
 is(static_tweet_cards('<script src="https://platform.x.com/widgets.js?v=1"></script>'), '',
     'widget on the X hostname is also stripped');
 is(static_tweet_cards('<script src="https://platform.twitter.com.example.org/widgets.js"></script>'),
@@ -31,5 +35,35 @@ like(render_article_html('<p>https://example.org</p>' . $tweet),
     'article rendering still auto-links plain URLs');
 like(static_tweet_cards('<blockquote class="twitter-tweet">投稿のみ</blockquote>'),
     qr{<blockquote>投稿のみ</blockquote>}, 'keeps archived text when no byline exists');
+
+my $gallery = static_tweet_cards($tweet, {
+    123 => {
+        avatar => { src => '/static/tweets/avatar-name.webp' },
+        media => [
+            { src => '/static/tweets/123-1.webp', width => 480, height => 300, alt => '写真 "1"' },
+            { src => '/static/tweets/123-2.webp', width => 300, height => 480, alt => '写真 2' },
+            { src => 'https://example.org/3.webp', width => 300, height => 480 },
+        ],
+        link => { url => 'https://t.co/link', domain => 'gist.github.com', title => 'Sample & file' },
+    },
+});
+like($gallery, qr{class="tweet-card-avatar" src="/static/tweets/avatar-name.webp"}, 'uses the archived local avatar');
+like($gallery, qr{class="tweet-card-gallery is-scrollable" role="list" tabindex="0"}, 'multiple photos form a keyboard-accessible strip');
+my @images = $gallery =~ m{<img src="(/static/tweets/123-\d.webp)"}g;
+is_deeply(\@images, ['/static/tweets/123-1.webp', '/static/tweets/123-2.webp'], 'renders exactly the two local photos, in source order');
+like($gallery, qr{alt="写真 &quot;1&quot;"}, 'escapes an image description');
+unlike($gallery, qr{example\.org/3\.webp}, 'ignores non-local media paths');
+like($gallery, qr{class="tweet-card-link-preview" href="https://t.co/link".*Sample &amp; file}s, 'renders an escaped link preview for a link in the tweet');
+unlike(static_tweet_cards($tweet), qr{tweet-card-gallery}, 'unavailable media does not create an empty rail');
+
+my $packed = '<blockquote class="twitter-tweet"><p><a href="https://t.co/link">https://t.co/link</a>'
+    . '<a href="https://t.co/other">https://t.co/other</a><a href="https://t.co/last">最終リンク</a></p>'
+    . '&mdash; 著者 (@name) <a href="https://twitter.com/name/status/123">2017年4月1日</a></blockquote>';
+my $formatted = static_tweet_cards($packed, { 123 => { link => {
+    url => 'https://t.co/link', domain => 'gist.github.com', title => 'Preview',
+} } });
+like($formatted, qr{</a> <a href="https://t.co/last">}, 'adjacent links do not run together');
+my @link_urls = $formatted =~ m{href="https://t.co/link"}g;
+is(scalar @link_urls, 1, 'replaces a raw URL with its preview without duplicating the link');
 
 done_testing;

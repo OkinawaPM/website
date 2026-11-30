@@ -10,6 +10,6 @@
 
 : around content -> {
 <article>
-<: $article.html_body() | render_article_html | mark_raw :>
+<: render_article_html($article.html_body(), $blog.base_dir) | mark_raw :>
 </article>
 : }

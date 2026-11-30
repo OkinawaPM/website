@@ -1,5 +1,8 @@
+use utf8;
 use Digest::SHA qw(sha256_hex);
+use HTML::Entities qw(decode_entities encode_entities);
 use HTML::Parser ();
+use JSON::PP ();
 use Path::Tiny ();
 use URI ();
 
@@ -92,12 +95,120 @@ sub autolink {
     return $out;
 }
 
+sub _tweet_escape {
+    return encode_entities($_[0] // '', q{<>&"'});
+}
+
+sub _tweet_asset_path {
+    my ($path) = @_;
+    return defined $path && !ref $path
+        && $path =~ m{\A/static/tweets/[A-Za-z0-9_-]+\.webp\z}
+        ? $path : undef;
+}
+
+my %tweet_assets_cache;
+sub _tweet_assets {
+    my ($base_dir) = @_;
+    return {} unless defined $base_dir;
+    return $tweet_assets_cache{$base_dir} if exists $tweet_assets_cache{$base_dir};
+    my $file = Path::Tiny::path($base_dir, 'share', 'tweet-media.json');
+    return $tweet_assets_cache{$base_dir} = $file->is_file
+        ? JSON::PP->new->utf8->decode($file->slurp_raw) : {};
+}
+
+sub _render_tweet_gallery {
+    my ($media) = @_;
+    my @images = grep {
+        ref $_ eq 'HASH' && _tweet_asset_path($_->{src})
+            && ($_->{width} // '') =~ /\A[1-9][0-9]{0,4}\z/
+            && ($_->{height} // '') =~ /\A[1-9][0-9]{0,4}\z/
+    } @{ ref $media eq 'ARRAY' ? $media : [] };
+    return '' unless @images;
+
+    my $count = @images;
+    my $many = $count > 1;
+    my $class = $many ? 'tweet-card-gallery is-scrollable' : 'tweet-card-gallery';
+    my $region = $many ? q{ tabindex="0" aria-label="投稿の添付画像。横にスクロールできます"} : '';
+    my $out = '<div class="tweet-card-attachments">'
+        . '<div class="tweet-card-media-caption"><span>添付画像 ' . $count . '枚</span>'
+        . ($many ? '<span aria-hidden="true">横にスクロール →</span>' : '')
+        . '</div>'
+        . qq{<ul class="$class" role="list"$region>};
+    for my $index (0 .. $#images) {
+        my $m = $images[$index];
+        my $alt = _tweet_escape($m->{alt} || ('添付画像 ' . ($index + 1)));
+        $out .= qq{<li><a href="$m->{src}" class="tweet-card-image-link">}
+            . qq{<img src="$m->{src}" width="$m->{width}" height="$m->{height}" alt="$alt" loading="lazy" decoding="async"></a></li>};
+    }
+    return $out . '</ul></div>';
+}
+
+sub _render_tweet_link {
+    my ($link, $body) = @_;
+    return '' unless ref $link eq 'HASH' && defined $link->{url}
+        && $link->{url} =~ m{\Ahttps://t\.co/[A-Za-z0-9]+\z}
+        && index($body, qq{href="$link->{url}"}) >= 0
+        && defined $link->{title} && defined $link->{domain};
+    my $image = ref $link->{image} eq 'HASH' ? _tweet_asset_path($link->{image}{src}) : undef;
+    my $picture = $image ? qq{<img src="$image" alt="" loading="lazy" decoding="async">} : '';
+    my $hostname = _tweet_escape($link->{domain});
+    my $title = _tweet_escape($link->{title});
+    my $description = _tweet_escape($link->{description});
+    return qq{<a class="tweet-card-link-preview" href="$link->{url}">$picture}
+        . qq{<span class="tweet-card-link-text"><small>$hostname</small><strong>$title</strong>}
+        . ($description ne '' ? qq{<span>$description</span>} : '')
+        . qq{</span></a>};
+}
+
+sub _render_tweet_card {
+    my ($inner, $assets) = @_;
+    # Twitter's archived snippet puts the byline and status link after
+    # the final paragraph. Preserve unfamiliar snippets without guessing.
+    my ($body, $credit) = $inner =~ m{\A(\s*<p\b.*</p>)(.*)\z}is;
+    $body //= $inner;
+    my $head = q{<div class="tweet-card-header"><span class="tweet-card-platform" role="img" aria-label="X / Twitter">X</span></div>};
+    my $footer = defined $credit && $credit =~ /\S/
+        ? qq{<figcaption class="tweet-card-attribution">$credit</figcaption>} : '';
+    my ($gallery, $link_preview) = ('', '');
+    if (defined $credit && $credit =~ m{\A\s*(?:&mdash;|&#8212;|\x{2014})\s*(.*?)\s*\(\@([A-Za-z0-9_]+)\)\s*<a\s+href="(https://(?:twitter|x)\.com/[A-Za-z0-9_]+/status/([0-9]+))"\s*>([^<]+)</a>\s*\z}is) {
+        my ($name, $handle, $status, $id, $date) = ($1, $2, $3, $4, $5);
+        $name = decode_entities($name);
+        my $display_name = _tweet_escape($name);
+        $date = _tweet_escape(decode_entities($date));
+        my $entry = $assets->{$id} // {};
+        my $avatar = ref $entry->{avatar} eq 'HASH' ? _tweet_asset_path($entry->{avatar}{src}) : undef;
+        my $initial = _tweet_escape(uc substr($handle, 0, 2));
+        my $badge = $avatar
+            ? qq{<img class="tweet-card-avatar" src="$avatar" alt="" width="42" height="42" loading="lazy" decoding="async">}
+            : qq{<span class="tweet-card-avatar tweet-card-initials" aria-hidden="true">$initial</span>};
+        $head = '<div class="tweet-card-header">'
+            . $badge
+            . qq{<div class="tweet-card-author"><strong>$display_name</strong><span>\@$handle</span></div>}
+            . q{<span class="tweet-card-platform" role="img" aria-label="X / Twitter">X</span></div>};
+        $gallery = _render_tweet_gallery($entry->{media});
+        $link_preview = _render_tweet_link($entry->{link}, $body);
+        if ($link_preview ne '') {
+            my $url = $entry->{link}{url};
+            $body =~ s{<a href="\Q$url\E">\Q$url\E</a>}{}g;
+        }
+        # Older widget snippets sometimes jam several links together.
+        $body =~ s{</a>(?=<a\b)}{</a> }gi;
+        if ($gallery ne '') {
+            $body =~ s{<a\b[^>]*>pic\.twitter\.com/[A-Za-z0-9]+</a>}{}gi;
+        }
+        $footer = qq{<figcaption class="tweet-card-attribution"><span>$date</span>}
+            . qq{<a href="$status" class="tweet-card-source">Xで元の投稿を見る <span aria-hidden="true">\x{2197}</span></a></figcaption>};
+    }
+    return qq{<figure class="tweet-card">\n$head\n<blockquote>$body</blockquote>\n$gallery\n$link_preview\n$footer\n</figure>};
+}
+
 # Preserve the article's archived text and links without fetching a live post.
 # HTML::Parser locates whole elements; untouched markup stays byte-for-byte
 # identical, including escaped examples of an embed in code blocks.
 sub static_tweet_cards {
-    my ($html) = @_;
+    my ($html, $assets) = @_;
     return '' unless defined $html;
+    $assets //= {};
 
     my @replacements;
     my $capture;
@@ -125,16 +236,7 @@ sub static_tweet_cards {
             my $replacement = '';
             if ($tag eq 'blockquote') {
                 my $inner = substr($html, $capture->{body_start}, $offset - $capture->{body_start});
-                # Twitter's archived snippet puts the byline and status link
-                # after the final paragraph. Keep unfamiliar snippets intact.
-                my ($body, $credit) = $inner =~ m{\A(\s*<p\b.*</p>)(.*)\z}is;
-                $body //= $inner;
-                $replacement = qq{<figure class="tweet-card">\n}
-                    . qq{<div class="tweet-card-label">X / Twitter</div>\n}
-                    . qq{<blockquote>$body</blockquote>\n};
-                $replacement .= qq{<figcaption class="tweet-card-attribution">$credit</figcaption>\n}
-                    if defined $credit && $credit =~ /\S/;
-                $replacement .= '</figure>';
+                $replacement = _render_tweet_card($inner, $assets);
             }
             push @replacements, [$capture->{start}, $offset + $length - $capture->{start}, $replacement];
             undef $capture;
@@ -148,8 +250,8 @@ sub static_tweet_cards {
 }
 
 sub render_article_html {
-    my ($html) = @_;
-    return static_tweet_cards(autolink($html));
+    my ($html, $base_dir) = @_;
+    return static_tweet_cards(autolink($html), _tweet_assets($base_dir));
 }
 
 1;

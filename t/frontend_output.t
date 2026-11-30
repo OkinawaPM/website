@@ -112,4 +112,18 @@ for my $page (path('blog')->children(qr/\.html\z/), path('blog/entry')->children
     is(scalar @widgets, 0, "$page does not load the official widget");
 }
 
+my $article_5 = elements('blog/entry/20170617.html');
+my @local_media = grep {
+    $_->{tag} eq 'img' && ($_->{src} // '') =~ m{^\Q$base\E/static/tweets/}
+} @$article_5;
+ok(scalar(grep { ($_->{src} // '') eq "$base/static/tweets/876115309777768448-1.webp" } @local_media),
+    'renders a verified original attachment as a local image');
+for my $img (@local_media) {
+    (my $local = $img->{src}) =~ s{^\Q$base\E}{blog};
+    ok(-s $local, 'each rendered card image is in the generated site');
+}
+my $article_4 = elements('blog/entry/20170401.html');
+ok(scalar(grep { ($_->{class} // '') eq 'tweet-card-link-preview' && ($_->{href} // '') eq 'https://t.co/SDbVZbK291' } @$article_4),
+    'renders the archived public link preview');
+
 done_testing;
