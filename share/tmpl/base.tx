@@ -71,9 +71,10 @@
 
         </div><!-- /.blog-main -->
 
-        <div class="col-sm-3 col-sm-offset-1 blog-sidebar">
+        <div class="col-sm-3 offset-sm-1 blog-sidebar">
           <div class="sidebar-module sidebar-module-inset">
-            <h4>Okinawa.pm</h4>
+            <h4><span class="sidebar-about-label">Okinawa.pm</span><button class="sidebar-about-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#okinawa-about" aria-expanded="false" aria-controls="okinawa-about">Okinawa.pm</button></h4>
+            <div class="collapse" id="okinawa-about">
             <p>
             沖縄県本島を中心とするPerl ユーザのコミュニティ形成を目指す非営利の団体です。
             主な活動内容はプログラミング言語 Perl に関係するメンバー主催の勉強会やインターネット上での啓蒙活動や情報交換です。
@@ -81,6 +82,7 @@
             <a href="https://okinawapm.connpass.com/">https://okinawapm.connpass.com/</a>
             です。
             </p>
+            </div>
           </div>
           <div class="sidebar-module">
             <h4>Archives</h4>
@@ -111,8 +113,8 @@
     </div>
 
 
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-    <script src="static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
     <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 </body>
