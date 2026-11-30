@@ -59,3 +59,20 @@
   </dl>
 </article>
 : }
+
+: around pager -> {
+          <nav aria-label="記事のページ送り">
+            <ul class="pager">
+              : if $entry.prev() {
+              <li><a href="<: $entry.prev.site_path | uri_for :>">Previous</a></li>
+              : } else {
+              <li><span aria-disabled="true">Previous</span></li>
+              : }
+              : if $entry.next() {
+              <li><a href="<: $entry.next.site_path | uri_for :>">Next</a></li>
+              : } else {
+              <li><span aria-disabled="true">Next</span></li>
+              : }
+            </ul>
+          </nav>
+: }

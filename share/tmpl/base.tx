@@ -60,14 +60,7 @@
           : block content -> { }
           </div><!-- /.blog-post -->
 
-          <ul class="pager">
-            : if $entry.prev() {
-            <li><a href="<: $entry.prev.site_path | uri_for :>">Previous</a></li>
-            : }
-            : if $entry.next() {
-            <li><a href="<: $entry.next.site_path | uri_for :>">Next</a></li>
-            : }
-          </ul>
+          : block pager -> { }
 
         </div><!-- /.blog-main -->
 

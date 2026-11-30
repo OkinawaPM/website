@@ -33,6 +33,9 @@ for my $page (qw(index.html entry/20170617.html)) {
 }
 
 my $home = elements('blog/index.html');
+my ($home_pager) = path('blog/index.html')->slurp_utf8 =~ m{<ul class="pager">(.*?)</ul>}s;
+like($home_pager, qr{<a href="\Q$base\E/entry/[^\"]+">Previous</a>}, 'home links to the previous entry');
+like($home_pager, qr{<span aria-disabled="true">Next</span>}, 'home shows Next as disabled at the newest entry');
 my ($toggle) = grep { ($_->{'data-bs-toggle'} // '') eq 'collapse' } @$home;
 ok($toggle, 'sidebar has a collapse control');
 is($toggle->{'aria-expanded'}, 'false', 'sidebar is initially collapsed');
