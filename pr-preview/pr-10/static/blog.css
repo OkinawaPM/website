@@ -7,7 +7,7 @@ body {
   font-size: 14px;
   line-height: 1.42857143;
   letter-spacing: .03em;
-  color: rgba(3, 10, 18, .87);
+  color: #4b5359;
 }
 
 a {
@@ -38,7 +38,7 @@ h6, .h6 {
   font-weight: normal;
   line-height: 1.1;
   margin-bottom: 10px;
-  color: #333;
+  color: #4b5359;
 }
 
 h1, .h1 { font-size: 36px; }
@@ -260,7 +260,8 @@ h6, .h6 { font-size: 12px; }
 .pager::after {
   clear: both;
 }
-.pager > li > a {
+.pager > li > a,
+.pager > li > span {
   display: inline-block;
   width: 140px;
   padding: 10px 20px;
@@ -268,6 +269,9 @@ h6, .h6 { font-size: 12px; }
   border: 1px solid #ddd;
   text-align: center;
   border-radius: 30px;
+}
+.pager > li > span {
+  color: #9ca3a8;
 }
 
 
