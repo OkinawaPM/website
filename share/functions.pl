@@ -1,4 +1,6 @@
+use Digest::SHA qw(sha256_hex);
 use HTML::Parser ();
+use Path::Tiny ();
 use URI ();
 
 sub site_url_for {
@@ -10,6 +12,13 @@ sub site_url_for {
 sub og_image_url {
     my ($site_url, $image_path) = @_;
     return site_url_for($site_url, $image_path || '/static/images/okinawapm.png');
+}
+
+sub blog_css_url {
+    my ($base_dir) = @_;
+    my $blog_css_file = Path::Tiny::path($base_dir, 'share', 'static', 'blog.css');
+    my $version = substr(sha256_hex($blog_css_file->slurp_raw), 0, 12);
+    return "/static/blog.css?v=$version";
 }
 
 sub archive_years {

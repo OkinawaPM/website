@@ -1,6 +1,7 @@
 use strict;
 use warnings;
 use Test::More;
+use Digest::SHA qw(sha256_hex);
 use Path::Tiny;
 use HTML::Parser;
 
@@ -21,8 +22,13 @@ sub elements {
     return \@elements;
 }
 
+my $css_version = substr(sha256_hex(path('blog/static/blog.css')->slurp_raw), 0, 12);
 for my $page (qw(index.html archives.html entry/20170617.html entry/20170401.html)) {
     my $elements = elements("blog/$page");
+    ok(
+        scalar(grep { $_->{tag} eq 'link' && ($_->{href} // '') eq "$base/static/blog.css?v=$css_version" } @$elements),
+        "$page loads the current content-versioned stylesheet",
+    );
     my @scripts = map { $_->{src} }
         grep { $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^/(?!/)} } @$elements;
     is_deeply(
