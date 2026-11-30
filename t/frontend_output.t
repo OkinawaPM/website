@@ -21,7 +21,7 @@ sub elements {
     return \@elements;
 }
 
-for my $page (qw(index.html entry/20170617.html)) {
+for my $page (qw(index.html archives.html entry/20170617.html entry/20170401.html)) {
     my $elements = elements("blog/$page");
     my @scripts = map { $_->{src} }
         grep { $_->{tag} eq 'script' && ($_->{src} // '') =~ m{^/(?!/)} } @$elements;
@@ -51,6 +51,30 @@ my $member = elements('blog/members/adokoy001/index.html');
 ok(
     scalar(grep { ($_->{href} // '') eq "$base/static/css/bootstrap.min.css" } @$member),
     'member page uses the same preview stylesheet',
+);
+
+my $archive = elements('blog/archives.html');
+my $archive_html = path('blog/archives.html')->slurp_utf8;
+my @years = map { $_->{id} =~ /([0-9]{4})$/ ? $1 : () }
+    grep { $_->{tag} eq 'h3' && ($_->{class} // '') eq 'archive-year-title' } @$archive;
+is_deeply(\@years, [sort { $b <=> $a } @years], 'archive groups are ordered newest year first');
+ok(@years > 1 && @years == scalar(keys %{ { map { $_ => 1 } @years } }), 'each archive year has one heading');
+
+my @archive_links = map { $_->{href} }
+    grep { $_->{tag} eq 'a' && ($_->{href} // '') =~ m{^\Q$base\E/entry/} } @$archive;
+my ($home_sidebar) = path('blog/index.html')->slurp_utf8 =~ m{<ol class="list-unstyled">(.*?)</ol>}s;
+my @sidebar_links = $home_sidebar =~ m{<a href="(\Q$base\E/entry/[^"]+)"}g;
+ok(@sidebar_links > 0, 'home retains the archive sidebar');
+is_deeply(\@archive_links, \@sidebar_links, 'archive shows every post exactly once and in source order');
+
+my @archive_times = map { $_->{datetime} }
+    grep { $_->{tag} eq 'time' && defined $_->{datetime} } @$archive;
+is(scalar @archive_times, scalar @archive_links, 'each archive entry has a machine-readable date');
+is_deeply(\@archive_times, [sort { $b cmp $a } @archive_times], 'archive entries are sorted newest first');
+unlike($archive_html, qr{<h4>Archives</h4>}, 'archive page does not repeat the list in the sidebar');
+ok(
+    scalar(grep { ($_->{'aria-current'} // '') eq 'page' && ($_->{href} // '') eq "$base/archives.html" } @$archive),
+    'archive navigation marks Archives as the current page',
 );
 
 done_testing;

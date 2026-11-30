@@ -12,6 +12,24 @@ sub og_image_url {
     return site_url_for($site_url, $image_path || '/static/images/okinawapm.png');
 }
 
+sub archive_years {
+    my ($entries) = @_;
+    my @groups;
+    for my $entry (@$entries) {
+        my $published = $entry->published_at;
+        my $year = $published->strftime('%Y');
+        push @groups, { year => $year, entries => [] }
+            if !@groups || $groups[-1]{year} ne $year;
+        push @{ $groups[-1]{entries} }, {
+            date => $published->strftime('%Y-%m-%d'),
+            month_day => $published->strftime('%m/%d'),
+            path => $entry->site_path,
+            title => $entry->title,
+        };
+    }
+    return \@groups;
+}
+
 sub autolink {
     my ($html) = @_;
     return '' unless defined $html;

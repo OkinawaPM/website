@@ -33,15 +33,17 @@
   <: block canonical -> { :><link rel="canonical" href="<: $blog.site_url :>"><: } :>
   : block social_meta -> { }
 </head>
-<body>
+<body<: block body_attrs -> { } :>>
 
     <div class="blog-masthead">
       <div class="container">
-        <nav class="blog-nav">
+        : block primary_nav -> {
+        <nav class="blog-nav" aria-label="メインナビゲーション">
           <a class="blog-nav-item active" href="/">Home</a>
           <a class="blog-nav-item" href="/archives.html">Archives</a>
           <a class="blog-nav-item" href="https://okinawapm.connpass.com/">Events</a>
         </nav>
+        : }
       </div>
     </div>
 
@@ -72,11 +74,12 @@
             沖縄県本島を中心とするPerl ユーザのコミュニティ形成を目指す非営利の団体です。
             主な活動内容はプログラミング言語 Perl に関係するメンバー主催の勉強会やインターネット上での啓蒙活動や情報交換です。
             どなたでも無料で参加できます。連絡先/情報発信は、
-            <a href="https://okinawapm.connpass.com/">https://okinawapm.connpass.com/</a>
+            <a href="https://okinawapm.connpass.com/">connpass</a>
             です。
             </p>
             </div>
           </div>
+          : block sidebar_archives -> {
           <div class="sidebar-module">
             <h4>Archives</h4>
             <ol class="list-unstyled">
@@ -85,6 +88,7 @@
                 : }
             </ol>
           </div>
+          : }
           <div class="sidebar-module">
             <h4>Elsewhere</h4>
             <ol class="list-unstyled">
