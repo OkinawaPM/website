@@ -59,6 +59,19 @@ for my $asset (qw(css/bootstrap.min.css js/bootstrap.bundle.min.js js/jquery.min
     ok(!-e "blog/static/$asset", "$asset is not included in the generated site");
 }
 
+ok(!-e 'share/static/licenses/bootstrap.txt', 'obsolete standalone Bootstrap license asset is absent');
+ok(!-e 'blog/static/licenses/bootstrap.txt', 'standalone Bootstrap license is not deployed');
+like(path('blog/static/blog.css')->slurp_raw, qr/Copyright \(c\) 2011-2026 The Bootstrap Authors/,
+    'the notice stays with the remaining inherited stylesheet rules');
+
+my $entry_html = path('blog/entry/20170401.html')->slurp_utf8;
+unlike($entry_html, qr{<ul class="paginate">}, 'entry no longer repeats the previous and next links above the article');
+my @entry_pagers = $entry_html =~ m{<ul class="pager">(.*?)</ul>}sg;
+is(scalar @entry_pagers, 1, 'entry has exactly one pager');
+like($entry_pagers[0], qr{<a href="\Q$base\E/entry/20170121.html">Previous</a>}, 'bottom pager links to the previous entry');
+like($entry_pagers[0], qr{<a href="\Q$base\E/entry/20170617.html">Next</a>}, 'bottom pager links to the next entry');
+like($entry_html, qr{</article>.*?<ul class="pager">}s, 'pager is after the article');
+
 my $member = elements('blog/members/adokoy001/index.html');
 ok(
     scalar(grep { $_->{tag} eq 'meta' && ($_->{name} // '') eq 'viewport' } @$member),

@@ -20,19 +20,6 @@
 : }
 
 : around content -> {
-<nav>
-  <ul class="paginate">
-  : if $entry.prev() {
-    <li class="prev">prev: <a href="<: $entry.prev.site_path | uri_for :>"><: $entry.prev.title :></a>
-  : }
-  : if $entry.next() {
-    <li class="next">next: <a href="<: $entry.next.site_path | uri_for :>"><: $entry.next.title :></a>
-  : }
-  </ul>
-</nav>
-
-<br> 
-
 <article>
   : if $entry.tags().size() {
   <aside class="tags">
