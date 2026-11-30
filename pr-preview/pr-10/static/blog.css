@@ -199,21 +199,56 @@ h6, .h6 { font-size: 12px; }
   overflow-wrap: anywhere;
 }
 
-/* Keep fixed-size embeds inside the reading column, including injected widgets. */
+/* Keep fixed-size media inside the reading column. */
 .blog-main iframe,
 .blog-main video {
   max-width: 100%;
-}
-.blog-main .twitter-tweet,
-.blog-main .twitter-tweet-rendered,
-.blog-main twitter-widget {
-  min-width: 0 !important;
-  max-width: 100% !important;
 }
 .blog-main pre {
   max-width: 100%;
   overflow-x: auto;
   overflow-wrap: normal;
+}
+
+/* Archived posts: statically rendered from the quotes in the article. */
+.tweet-card {
+  max-width: 34rem;
+  margin: 1.25rem 0;
+  padding: .9rem 1rem;
+  border: 1px solid #dce5ec;
+  border-radius: .65rem;
+  background: #f8fafc;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.tweet-card-label {
+  margin-bottom: .5rem;
+  color: #596671;
+  font-size: .75rem;
+  font-weight: 650;
+}
+.blog-main .tweet-card blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.tweet-card blockquote > :last-child {
+  margin-bottom: 0;
+}
+.tweet-card-attribution {
+  margin-top: .65rem;
+  padding-top: .55rem;
+  border-top: 1px solid #dce5ec;
+  color: #596671;
+  font-size: .8125rem;
+}
+.tweet-card a {
+  color: #28618e;
+  text-decoration: underline;
+  text-underline-offset: .16em;
 }
 
 /* Sidebar modules for boxing content */
