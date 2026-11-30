@@ -363,6 +363,7 @@ h6, .h6 { font-size: 12px; }
   object-fit: cover;
 }
 .tweet-card-x-link:focus-visible,
+.tweet-card-privacy-link:focus-visible,
 .tweet-card-gallery:focus-visible,
 .tweet-card-image-link:focus-visible,
 .tweet-card-source:focus-visible {
@@ -411,6 +412,23 @@ a.tweet-card-link-preview {
 }
 .tweet-card a.tweet-card-date {
   color: var(--tweet-muted);
+}
+.tweet-card a.tweet-card-privacy-link {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--tweet-muted);
+}
+.tweet-card a.tweet-card-privacy-link:hover {
+  color: var(--tweet-accent);
+}
+.tweet-card-info-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 .tweet-card-actions {
   flex-wrap: wrap;

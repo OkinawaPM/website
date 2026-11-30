@@ -72,4 +72,7 @@ like($activity, qr{<div class="tweet-card-actions"><span class="tweet-card-actio
 like($activity, qr{<span class="tweet-card-stat-count">5\.0K</span> いいね}, 'compact like counts use the reference presentation');
 like($cards[0], qr{<span class="visually-hidden">不明：</span>いいね}, 'unknown engagement is not invented');
 
+like($cards[0], qr{<a class="tweet-card-privacy-link" href="https://help\.x\.com/en/x-for-websites-ads-info-and-privacy" target="_blank" rel="noopener noreferrer" aria-label="[^"]+"><svg class="tweet-card-info-icon"},
+    'date row includes the reference privacy link and accessible info icon');
+
 done_testing;

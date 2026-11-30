@@ -160,9 +160,11 @@ sub _render_tweet_link {
         . qq{</span></a>};
 }
 
-# Adapted from astro-tweet-card's Header and Actions (MIT).
+# Adapted from astro-tweet-card's Header, Info and Actions (MIT).
 # See static/licenses/astro-tweet-card.txt for the upstream notice.
 my $tweet_x_icon = q{<svg class="tweet-card-x-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>};
+
+my $tweet_info = q{<a class="tweet-card-privacy-link" href="https://help.x.com/en/x-for-websites-ads-info-and-privacy" target="_blank" rel="noopener noreferrer" aria-label="Xの広告とプライバシーについて"><svg class="tweet-card-info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 8.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5S11.17 7 12 7s1.5.67 1.5 1.5zM13 17v-5h-2v5h2zm-1 5.25c5.66 0 10.25-4.59 10.25-10.25S17.66 1.75 12 1.75 1.75 6.34 1.75 12 6.34 22.25 12 22.25zM20.25 12c0 4.56-3.69 8.25-8.25 8.25S3.75 16.56 3.75 12 7.44 3.75 12 3.75s8.25 3.69 8.25 8.25z"></path></svg></a>};
 
 sub _tweet_stat {
     my ($count, $label) = @_;
@@ -211,7 +213,7 @@ sub _render_tweet_card {
         }
         my $engagement = $entry->{engagement} // {};
         $footer = qq{<figcaption class="tweet-card-attribution">}
-            . qq{<div class="tweet-card-info"><a href="$status" class="tweet-card-date">$date</a></div>}
+            . qq{<div class="tweet-card-info"><a href="$status" class="tweet-card-date">$date</a>$tweet_info</div>}
             . q{<div class="tweet-card-actions">}
             . _tweet_stat($engagement->{replies}, 'リプライ')
             . _tweet_stat($engagement->{likes}, 'いいね')

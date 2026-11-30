@@ -40,7 +40,7 @@ X / Twitter の投稿カード
 
 記事には投稿の引用本文と著者・日付・リンクを含む `<blockquote class="twitter-tweet">` を置きます。Riji がビルド時に引用を静的なカードに変換するため、公式 `widgets.js` は不要です。ビルド時に X への問い合わせは行いません。取得できた画像やプロフィール画像は `share/static/tweets/` に保存し、投稿 ID と画像の対応を `share/tweet-media.json` で管理します。複数画像はカード内で横スクロールできます。取得できない添付は、記事に残っている引用と元の投稿へのリンクを表示します。共有用の OGP / Twitter Card メタタグとは独立しています。
 
-X ロゴと操作欄は [astro-tweet-card](https://github.com/Talaxy009/astro-tweet-card) の MIT 実装から移植しています（[ライセンス](share/static/licenses/astro-tweet-card.txt)）。リプライ・いいね数は取得時点の値で、不明な場合は「—」を表示します。
+X ロゴ、情報欄、操作欄は [astro-tweet-card](https://github.com/Talaxy009/astro-tweet-card) の MIT 実装から移植しています（[ライセンス](share/static/licenses/astro-tweet-card.txt)）。リプライ・いいね数は取得時点の値で、不明な場合は「—」を表示します。
 
 デプロイ
 --------
